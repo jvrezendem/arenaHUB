@@ -6,6 +6,8 @@ import CriarContaGestor from './pages/CriarContaGestor/CriarContaGestor';
 import Creditos from './pages/Creditos/Creditos';
 import LiberarCredito from './pages/LiberarCredito/LiberarCredito';
 import DarBaixa from './pages/DarBaixa/DarBaixa';
+import Quadras from './pages/Quadras/Quadras';
+import NovaReserva from './pages/NovaReserva/NovaReserva';
 
 function PrivateRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -27,6 +29,7 @@ function AppRoutes() {
           <PrivateRoute>
             <main className="inicio">
               <h1>Bem-vindo ao ArenaHUB!</h1>
+              <Link to="/quadras" className="inicio__atalho">Quadras</Link>
               <Link to="/creditos" className="inicio__atalho">Créditos</Link>
             </main>
           </PrivateRoute>
@@ -56,6 +59,24 @@ function AppRoutes() {
         element={
           <PrivateRoute>
             <DarBaixa />
+          </PrivateRoute>
+        }
+      />
+
+      <Route
+        path="/quadras"
+        element={
+          <PrivateRoute>
+            <Quadras />
+          </PrivateRoute>
+        }
+      />
+
+      <Route
+        path="/reservas/nova"
+        element={
+          <PrivateRoute>
+            <NovaReserva />
           </PrivateRoute>
         }
       />

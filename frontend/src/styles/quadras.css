@@ -1,0 +1,239 @@
+.quadras {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px;
+    color: var(--ink);
+}
+.quadras__voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+.quadras__titulo {
+    margin-bottom: 16px;
+    font-size: 28px;
+    font-weight: 700;
+}
+.quadras__dica {
+    margin: 12px 0;
+    font-size: 14px;
+    color: #5b6668;
+}
+.quadras__estado {
+    padding: 16px 0;
+}
+.quadras__estado--erro {
+    color: var(--error);
+}
+.quadras__estado--erro a {
+    font-weight: 600;
+    text-decoration: underline;
+}
+.quadras__grade {
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #dde2e3;
+    border-radius: 20px;
+}
+
+.navegador {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #dde2e3;
+    border-radius: 18px;
+}
+.navegador__seta {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--cool);
+    color: var(--ink);
+    cursor: pointer;
+}
+.navegador__seta:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.navegador__data {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 44px;
+    text-align: center;
+}
+.navegador__dia {
+    font-size: 17px;
+}
+.navegador__descricao {
+    font-size: 14px;
+    color: #5b6668;
+}
+
+.legenda {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+.legenda__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--cool);
+    font-size: 12px;
+    font-weight: 600;
+}
+.legenda__item::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal-700);
+}
+.legenda__item--ocupado {
+    background: #e3e7e8;
+    color: #5b6668;
+}
+.legenda__item--ocupado::before {
+    background: #5b6668;
+}
+
+.grade {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 3px;
+}
+.grade__canto {
+    width: 52px;
+}
+.grade__quadra {
+    padding: 4px 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5b6668;
+    overflow-wrap: anywhere;
+}
+.grade__hora {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    color: #5b6668;
+}
+.grade__celula {
+    text-align: center;
+}
+.grade__horario {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 12px;
+    background: var(--cool);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.grade__horario--ocupado {
+    background: #e3e7e8;
+    color: #5b6668;
+    font-weight: 500;
+}
+.grade__horario:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.grade__vazio {
+    color: var(--line);
+}
+
+.dialogo {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    padding: 28px 24px;
+    border: 0;
+    border-radius: 28px 28px 0 0;
+    color: var(--ink);
+}
+.dialogo::backdrop {
+    background: rgba(3, 63, 72, 0.75);
+}
+.dialogo__titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 700;
+}
+.dialogo__titulo svg {
+    width: 24px;
+    height: 24px;
+    color: var(--error);
+}
+.dialogo__texto {
+    margin: 12px 0 20px;
+    color: #5b6668;
+}
+.dialogo__botao {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 14px;
+    background: var(--brand);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+.dialogo__botao:hover {
+    background: var(--brand-hover);
+}
+
+.escolhido {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #dde2e3;
+    border-radius: 16px;
+}
+.escolhido__titulo {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #5b6668;
+}
+.escolhido__linha {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.escolhido__linha svg {
+    flex-shrink: 0;
+    color: var(--brand);
+}
+
+@media (min-width: 1024px) {
+    .quadras {
+        max-width: 900px;
+        padding: 40px;
+    }
+    .quadras--reserva {
+        max-width: 560px;
+    }
+    .dialogo {
+        max-width: 440px;
+        margin: auto;
+        border-radius: 24px;
+    }
+}
