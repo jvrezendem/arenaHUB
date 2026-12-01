@@ -8,6 +8,8 @@ import LiberarCredito from './pages/LiberarCredito/LiberarCredito';
 import DarBaixa from './pages/DarBaixa/DarBaixa';
 import Quadras from './pages/Quadras/Quadras';
 import NovaReserva from './pages/NovaReserva/NovaReserva';
+import Reservas from './pages/Reservas/Reservas';
+import DetalheReserva from './pages/DetalheReserva/DetalheReserva';
 
 function PrivateRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -30,6 +32,7 @@ function AppRoutes() {
             <main className="inicio">
               <h1>Bem-vindo ao ArenaHUB!</h1>
               <Link to="/quadras" className="inicio__atalho">Quadras</Link>
+              <Link to="/reservas" className="inicio__atalho">Reservas</Link>
               <Link to="/creditos" className="inicio__atalho">Créditos</Link>
             </main>
           </PrivateRoute>
@@ -77,6 +80,24 @@ function AppRoutes() {
         element={
           <PrivateRoute>
             <NovaReserva />
+          </PrivateRoute>
+        }
+      />
+
+      <Route
+        path="/reservas"
+        element={
+          <PrivateRoute>
+            <Reservas />
+          </PrivateRoute>
+        }
+      />
+
+      <Route
+        path="/reservas/:idReserva"
+        element={
+          <PrivateRoute>
+            <DetalheReserva />
           </PrivateRoute>
         }
       />

@@ -7,6 +7,7 @@ import java.time.LocalTime;
 import java.util.List;
 import java.util.stream.IntStream;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,6 +15,7 @@ import com.arenahub.arenahub.database.models.Cliente;
 import com.arenahub.arenahub.database.models.Gestor;
 import com.arenahub.arenahub.database.models.Quadra;
 import com.arenahub.arenahub.database.models.Reserva;
+import com.arenahub.arenahub.database.models.enums.EtiquetaReserva;
 import com.arenahub.arenahub.database.models.enums.SituacaoHorario;
 import com.arenahub.arenahub.database.models.enums.StatusReserva;
 import com.arenahub.arenahub.database.models.enums.TipoCliente;
@@ -30,6 +32,7 @@ import com.arenahub.arenahub.exception.HorarioForaDoFuncionamentoException;
 import com.arenahub.arenahub.exception.HorarioOcupadoException;
 import com.arenahub.arenahub.exception.HorarioPassadoException;
 import com.arenahub.arenahub.exception.QuadraNaoEncontradaException;
+import com.arenahub.arenahub.exception.ReservaNaoEncontradaException;
 
 import lombok.RequiredArgsConstructor;
 
@@ -39,6 +42,7 @@ public class ReservaService {
 
     private static final int DURACAO_EM_MINUTOS = 60;
     private static final int SEGUNDOS_POR_MINUTO = 60;
+    private static final Sort ORDEM_DO_HISTORICO = Sort.by(Sort.Direction.DESC, "data", "horaInicio");
 
     private final IQuadraRepository quadraRepository;
     private final IReservaRepository reservaRepository;
@@ -61,6 +65,23 @@ public class ReservaService {
                 .toList();
 
         return new DisponibilidadeResponseDto(data, hoje, quadras);
+    }
+
+    public List<ReservaResponseDto> getAllReserva(boolean historico) {
+        List<Reserva> reservas = historico
+                ? reservaRepository.findAll(ORDEM_DO_HISTORICO)
+                : reservaRepository.findBySituacaoOrderByDataAscHoraInicioAsc(StatusReserva.ATIVA);
+
+        return reservas.stream()
+                .map(this::toDto)
+                .filter(reserva -> historico != (reserva.etiqueta() == EtiquetaReserva.ATIVA))
+                .toList();
+    }
+
+    public ReservaResponseDto getReservaById(long idReserva) {
+        return reservaRepository.findById(idReserva)
+                .map(this::toDto)
+                .orElseThrow(() -> new ReservaNaoEncontradaException(idReserva));
     }
 
     @Transactional
@@ -123,7 +144,22 @@ public class ReservaService {
                 reserva.getHoraInicio(),
                 reserva.getHoraFim(),
                 reserva.getIdCliente().getNome(),
-                reserva.getSituacao());
+                reserva.getSituacao(),
+                etiquetar(reserva),
+                reserva.getIdGestor().getNome(),
+                reserva.getCriadaEm(),
+                reserva.getCanceladaEm());
+    }
+
+    private EtiquetaReserva etiquetar(Reserva reserva) {
+        if (reserva.getSituacao() == StatusReserva.CANCELADA) {
+            return EtiquetaReserva.CANCELADA;
+        }
+
+        boolean terminou = !LocalDateTime.of(reserva.getData(), reserva.getHoraFim())
+                .isAfter(LocalDateTime.now(clock));
+
+        return terminou ? EtiquetaReserva.CONCLUIDA : EtiquetaReserva.ATIVA;
     }
 
     private QuadraDisponibilidadeResponseDto montarQuadra(Quadra quadra, LocalDate data, List<Reserva> reservas,

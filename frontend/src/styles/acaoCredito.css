@@ -90,6 +90,10 @@
     border-color: var(--ink);
     color: var(--ink);
 }
+.acao__botao--perigo {
+    border-color: var(--error);
+    color: var(--error);
+}
 .acao__botao:disabled {
     opacity: 0.6;
     cursor: wait;

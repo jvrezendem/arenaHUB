@@ -13,5 +13,7 @@ public interface IReservaRepository extends JpaRepository<Reserva, Long> {
 
     List<Reserva> findByDataAndSituacao(LocalDate data, StatusReserva situacao);
 
+    List<Reserva> findBySituacaoOrderByDataAscHoraInicioAsc(StatusReserva situacao);
+
     List<Reserva> findByIdQuadraAndDataAndSituacao(Quadra quadra, LocalDate data, StatusReserva situacao);
 }

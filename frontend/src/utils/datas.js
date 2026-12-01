@@ -30,6 +30,38 @@ export function descreverData(dataIso) {
     return `${diaDaSemana}, ${formatar(dataIso, { day: 'numeric', month: 'long' })}`
 }
 
+export function abreviarDiaDaSemana(dataIso) {
+    return formatar(dataIso, { weekday: 'short' }).replace('.', '').toUpperCase()
+}
+
+export function obterDiaDoMes(dataIso) {
+    return paraData(dataIso).getUTCDate()
+}
+
+export function descreverDataCurta(dataIso) {
+    const diaDaSemana = formatar(dataIso, { weekday: 'long' }).replace('-feira', '')
+    const mes = formatar(dataIso, { month: 'short' }).replace('.', '')
+
+    return `${capitalizar(diaDaSemana)}, ${obterDiaDoMes(dataIso)} ${mes}`
+}
+
+export function abreviarHora(hora) {
+    const [horas, minutos] = hora.split(':')
+
+    return minutos === '00' ? `${horas}h` : `${horas}h${minutos}`
+}
+
+export function descreverMomento(dataHoraIso) {
+    const momento = new Date(dataHoraIso)
+    const hora = momento.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+
+    if (momento.toDateString() === new Date().toDateString()) return `hoje, ${hora}`
+
+    const mes = momento.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')
+
+    return `${momento.getDate()} ${mes}, ${hora}`
+}
+
 export function descreverDataCompleta(dataIso) {
     return capitalizar(descreverData(dataIso))
 }
