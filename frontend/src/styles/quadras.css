@@ -165,6 +165,7 @@
     border: 0;
     border-radius: 28px 28px 0 0;
     color: var(--ink);
+    text-align: left;
 }
 .dialogo::backdrop {
     background: rgba(3, 63, 72, 0.75);
@@ -177,6 +178,7 @@
     font-weight: 700;
 }
 .dialogo__titulo svg {
+    flex-shrink: 0;
     width: 24px;
     height: 24px;
     color: var(--error);
@@ -222,14 +224,27 @@
     flex-shrink: 0;
     color: var(--brand);
 }
+.escolhido--resumo {
+    width: 100%;
+    margin-top: 20px;
+    text-align: left;
+}
+.escolhido__cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.escolhido__cliente {
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
 
 @media (min-width: 1024px) {
     .quadras {
         max-width: 900px;
         padding: 40px;
-    }
-    .quadras--reserva {
-        max-width: 560px;
     }
     .dialogo {
         max-width: 440px;

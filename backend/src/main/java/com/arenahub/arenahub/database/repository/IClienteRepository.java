@@ -17,6 +17,8 @@ public interface IClienteRepository extends JpaRepository<Cliente, Long> {
 
     List<Cliente> findByTipoOrderByNomeAsc(TipoCliente tipo);
 
+    List<Cliente> findByNomeIgnoreCaseOrderByTipo(String nome);
+
     Optional<Cliente> findByIdClienteAndTipo(long idCliente, TipoCliente tipo);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
