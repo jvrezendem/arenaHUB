@@ -14,12 +14,14 @@ import com.arenahub.arenahub.database.models.enums.TipoCliente;
 import com.arenahub.arenahub.database.models.enums.TipoMovimentacaoCredito;
 import com.arenahub.arenahub.database.repository.IClienteRepository;
 import com.arenahub.arenahub.database.repository.IMovimentacaoCreditoRepository;
+import com.arenahub.arenahub.dto.request.DarBaixaRequestDto;
 import com.arenahub.arenahub.dto.request.LiberarCreditoRequestDto;
 import com.arenahub.arenahub.dto.response.AlunoCreditosResponseDto;
 import com.arenahub.arenahub.dto.response.AlunoResumoResponseDto;
 import com.arenahub.arenahub.dto.response.MovimentacaoCreditoResponseDto;
 import com.arenahub.arenahub.exception.AlunoNaoEncontradoException;
 import com.arenahub.arenahub.exception.SaldoMaximoAtingidoException;
+import com.arenahub.arenahub.exception.SemCreditoException;
 
 import lombok.RequiredArgsConstructor;
 
@@ -57,33 +59,58 @@ public class CreditoService {
     @Transactional
     public MovimentacaoCreditoResponseDto liberarCredito(long idCliente, LiberarCreditoRequestDto requestDto,
             Gestor gestor) {
-        Cliente aluno = clienteRepository.findComBloqueioByIdClienteAndTipo(idCliente, TipoCliente.ALUNO)
-                .orElseThrow(() -> new AlunoNaoEncontradoException(idCliente));
+        Cliente aluno = buscarAlunoParaAtualizar(idCliente);
 
         if (aluno.getSaldoCreditos() >= SALDO_MAXIMO) {
             throw new SaldoMaximoAtingidoException(aluno.getNome(), SALDO_MAXIMO);
         }
 
-        MovimentacaoCredito liberacao = movimentacaoCreditoRepository.save(
-                criarLiberacao(aluno, requestDto, gestor));
-        aluno.setSaldoCreditos(liberacao.getSaldoDepois());
+        MovimentacaoCredito liberacao = iniciarMovimentacao(aluno, gestor, TipoMovimentacaoCredito.LIBERACAO, 1)
+                .motivo(requestDto.motivo().getDescricao())
+                .observacao(extrairObservacao(requestDto))
+                .build();
 
-        return toMovimentacaoDto(liberacao);
+        return registrar(aluno, liberacao);
     }
 
-    private MovimentacaoCredito criarLiberacao(Cliente aluno, LiberarCreditoRequestDto requestDto, Gestor gestor) {
+    @Transactional
+    public MovimentacaoCreditoResponseDto darBaixa(long idCliente, DarBaixaRequestDto requestDto, Gestor gestor) {
+        Cliente aluno = buscarAlunoParaAtualizar(idCliente);
+
+        if (aluno.getSaldoCreditos() <= SALDO_MINIMO) {
+            throw new SemCreditoException(aluno.getNome());
+        }
+
+        MovimentacaoCredito baixa = iniciarMovimentacao(aluno, gestor, TipoMovimentacaoCredito.BAIXA, -1)
+                .observacao(requestDto.observacao().strip())
+                .build();
+
+        return registrar(aluno, baixa);
+    }
+
+    private Cliente buscarAlunoParaAtualizar(long idCliente) {
+        return clienteRepository.findComBloqueioByIdClienteAndTipo(idCliente, TipoCliente.ALUNO)
+                .orElseThrow(() -> new AlunoNaoEncontradoException(idCliente));
+    }
+
+    private MovimentacaoCredito.MovimentacaoCreditoBuilder iniciarMovimentacao(Cliente aluno, Gestor gestor,
+            TipoMovimentacaoCredito tipo, int variacao) {
         short saldoAntes = aluno.getSaldoCreditos();
 
         return MovimentacaoCredito.builder()
                 .idCliente(aluno)
                 .idGestor(gestor)
-                .tipo(TipoMovimentacaoCredito.LIBERACAO)
-                .motivo(requestDto.motivo().getDescricao())
-                .observacao(extrairObservacao(requestDto))
+                .tipo(tipo)
                 .saldoAntes(saldoAntes)
-                .saldoDepois((short) (saldoAntes + 1))
-                .registradaEm(LocalDateTime.now())
-                .build();
+                .saldoDepois((short) (saldoAntes + variacao))
+                .registradaEm(LocalDateTime.now());
+    }
+
+    private MovimentacaoCreditoResponseDto registrar(Cliente aluno, MovimentacaoCredito movimentacao) {
+        MovimentacaoCredito registrada = movimentacaoCreditoRepository.save(movimentacao);
+        aluno.setSaldoCreditos(registrada.getSaldoDepois());
+
+        return toMovimentacaoDto(registrada);
     }
 
     private String extrairObservacao(LiberarCreditoRequestDto requestDto) {

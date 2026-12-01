@@ -35,7 +35,12 @@ export default function DetalheCreditos({ aluno }) {
                     >
                         Liberar crédito
                     </button>
-                    <button type="button" className="detalhe__botao detalhe__botao--baixa" disabled={!aluno.podeDarBaixa}>
+                    <button
+                        type="button"
+                        className="detalhe__botao detalhe__botao--baixa"
+                        disabled={!aluno.podeDarBaixa}
+                        onClick={() => navigate(`/creditos/${aluno.idCliente}/baixa`)}
+                    >
                         Dar baixa
                     </button>
                 </div>

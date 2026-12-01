@@ -5,6 +5,7 @@ import Login from './pages/Login/Login';
 import CriarContaGestor from './pages/CriarContaGestor/CriarContaGestor';
 import Creditos from './pages/Creditos/Creditos';
 import LiberarCredito from './pages/LiberarCredito/LiberarCredito';
+import DarBaixa from './pages/DarBaixa/DarBaixa';
 
 function PrivateRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -46,6 +47,15 @@ function AppRoutes() {
         element={
           <PrivateRoute>
             <LiberarCredito />
+          </PrivateRoute>
+        }
+      />
+
+      <Route
+        path="/creditos/:idAluno/baixa"
+        element={
+          <PrivateRoute>
+            <DarBaixa />
           </PrivateRoute>
         }
       />

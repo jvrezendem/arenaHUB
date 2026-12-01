@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.arenahub.arenahub.database.models.Gestor;
+import com.arenahub.arenahub.dto.request.DarBaixaRequestDto;
 import com.arenahub.arenahub.dto.request.LiberarCreditoRequestDto;
 import com.arenahub.arenahub.dto.response.AlunoCreditosResponseDto;
 import com.arenahub.arenahub.dto.response.AlunoResumoResponseDto;
@@ -46,6 +47,16 @@ public class CreditoController {
             @AuthenticationPrincipal Gestor gestor) {
         return new ResponseEntity<>(
                 creditoService.liberarCredito(idCliente, requestDto, gestor),
+                HttpStatus.CREATED);
+    }
+
+    @PostMapping("/alunos/{idCliente}/baixas")
+    public ResponseEntity<MovimentacaoCreditoResponseDto> darBaixa(
+            @PathVariable long idCliente,
+            @RequestBody @Valid DarBaixaRequestDto requestDto,
+            @AuthenticationPrincipal Gestor gestor) {
+        return new ResponseEntity<>(
+                creditoService.darBaixa(idCliente, requestDto, gestor),
                 HttpStatus.CREATED);
     }
 }
