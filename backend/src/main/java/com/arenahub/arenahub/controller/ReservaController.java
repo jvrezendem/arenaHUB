@@ -5,14 +5,21 @@ import java.time.LocalDate;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.arenahub.arenahub.database.models.Gestor;
+import com.arenahub.arenahub.dto.request.ReservaRequestDto;
 import com.arenahub.arenahub.dto.response.DisponibilidadeResponseDto;
+import com.arenahub.arenahub.dto.response.ReservaResponseDto;
 import com.arenahub.arenahub.service.ReservaService;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -26,5 +33,12 @@ public class ReservaController {
     public ResponseEntity<DisponibilidadeResponseDto> consultarDisponibilidade(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate data) {
         return new ResponseEntity<>(reservaService.consultarDisponibilidade(data), HttpStatus.OK);
+    }
+
+    @PostMapping("/create")
+    public ResponseEntity<ReservaResponseDto> createReserva(
+            @RequestBody @Valid ReservaRequestDto requestDto,
+            @AuthenticationPrincipal Gestor gestor) {
+        return new ResponseEntity<>(reservaService.createReserva(requestDto, gestor), HttpStatus.CREATED);
     }
 }

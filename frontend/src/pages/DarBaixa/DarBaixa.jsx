@@ -8,14 +8,14 @@ import ResumoSaldo from '../../components/ResumoSaldo'
 import TelaAcaoCredito from '../../components/TelaAcaoCredito'
 import { InfoIcon } from '../../components/icons'
 import { useApiGet } from '../../hooks/useApiGet'
-import { useRegistrarMovimentacao } from '../../hooks/useRegistrarMovimentacao'
+import { useEnvio } from '../../hooks/useEnvio'
 import { obterPrimeiroNome } from '../../utils/creditos'
 
 export default function DarBaixa() {
     const { idAluno } = useParams()
     const navigate = useNavigate()
     const { dados: aluno, erro: erroCarga, carregando } = useApiGet(endpoints.creditosAluno(idAluno))
-    const { movimentacao, erro, enviando, registrar } = useRegistrarMovimentacao(
+    const { resultado: movimentacao, erro, enviando, enviar: registrar } = useEnvio(
         endpoints.darBaixa(idAluno),
         'Não foi possível registrar a baixa. Tente novamente.'
     )

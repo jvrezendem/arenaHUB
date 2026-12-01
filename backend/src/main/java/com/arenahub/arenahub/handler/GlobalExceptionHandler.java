@@ -15,6 +15,9 @@ import com.arenahub.arenahub.exception.AlunoNaoEncontradoException;
 import com.arenahub.arenahub.exception.DataPassadaException;
 import com.arenahub.arenahub.exception.EmailJaCadastradoException;
 import com.arenahub.arenahub.exception.GestorJaCadastradoException;
+import com.arenahub.arenahub.exception.HorarioForaDoFuncionamentoException;
+import com.arenahub.arenahub.exception.HorarioOcupadoException;
+import com.arenahub.arenahub.exception.HorarioPassadoException;
 import com.arenahub.arenahub.exception.QuadraJaExisteException;
 import com.arenahub.arenahub.exception.QuadraNaoEncontradaException;
 import com.arenahub.arenahub.exception.SaldoMaximoAtingidoException;
@@ -63,6 +66,32 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DataPassadaException.class)
     public ResponseEntity<ErrorResponseDto> handleDataPassada(DataPassadaException e) {
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+
+        return new ResponseEntity<>(
+                new ErrorResponseDto(
+                        LocalDateTime.now(),
+                        status.value(),
+                        status.getReasonPhrase(),
+                        e.getMessage()),
+                status);
+    }
+
+    @ExceptionHandler(HorarioOcupadoException.class)
+    public ResponseEntity<ErrorResponseDto> handleHorarioOcupado(HorarioOcupadoException e) {
+        HttpStatus status = HttpStatus.CONFLICT;
+
+        return new ResponseEntity<>(
+                new ErrorResponseDto(
+                        LocalDateTime.now(),
+                        status.value(),
+                        status.getReasonPhrase(),
+                        e.getMessage()),
+                status);
+    }
+
+    @ExceptionHandler({ HorarioPassadoException.class, HorarioForaDoFuncionamentoException.class })
+    public ResponseEntity<ErrorResponseDto> handleHorarioInvalido(RuntimeException e) {
         HttpStatus status = HttpStatus.BAD_REQUEST;
 
         return new ResponseEntity<>(

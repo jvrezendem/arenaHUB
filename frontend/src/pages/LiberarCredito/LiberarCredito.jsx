@@ -8,14 +8,14 @@ import MovimentacaoRegistrada from '../../components/MovimentacaoRegistrada'
 import ResumoSaldo from '../../components/ResumoSaldo'
 import TelaAcaoCredito from '../../components/TelaAcaoCredito'
 import { useApiGet } from '../../hooks/useApiGet'
-import { useRegistrarMovimentacao } from '../../hooks/useRegistrarMovimentacao'
+import { useEnvio } from '../../hooks/useEnvio'
 import { MOTIVO_COM_OBSERVACAO, SALDO_MAXIMO } from '../../utils/creditos'
 
 export default function LiberarCredito() {
     const { idAluno } = useParams()
     const navigate = useNavigate()
     const { dados: aluno, erro: erroCarga, carregando } = useApiGet(endpoints.creditosAluno(idAluno))
-    const { movimentacao, erro, enviando, registrar } = useRegistrarMovimentacao(
+    const { resultado: movimentacao, erro, enviando, enviar: registrar } = useEnvio(
         endpoints.liberarCredito(idAluno),
         'Não foi possível liberar o crédito. Tente novamente.'
     )
