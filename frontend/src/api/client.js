@@ -15,6 +15,8 @@ export const endpoints = {
     createQuadra: '/quadra/create',
     updateQuadra: (id) => `/quadra/update/${id}`,
     deleteQuadra: (id) => `/quadra/delete/${id}`,
+    alunosCreditos: '/credito/alunos',
+    creditosAluno: (id) => `/credito/alunos/${id}`,
 }
 
 // Interceptor: Token JWT
