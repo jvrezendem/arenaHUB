@@ -1,4 +1,4 @@
-export default function BotoesConfirmacao({ rotulo, erro, enviando, onCancelar }) {
+export default function BotoesConfirmacao({ rotulo, erro, enviando, desabilitado = false, onCancelar }) {
     return (
         <>
             {erro && (
@@ -6,7 +6,11 @@ export default function BotoesConfirmacao({ rotulo, erro, enviando, onCancelar }
             )}
 
             <div className="acao__botoes">
-                <button type="submit" className="acao__botao acao__botao--primario" disabled={enviando}>
+                <button
+                    type="submit"
+                    className="acao__botao acao__botao--primario"
+                    disabled={enviando || desabilitado}
+                >
                     {enviando ? 'Confirmando...' : rotulo}
                 </button>
                 <button

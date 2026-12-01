@@ -10,6 +10,7 @@ import Quadras from './pages/Quadras/Quadras';
 import NovaReserva from './pages/NovaReserva/NovaReserva';
 import Reservas from './pages/Reservas/Reservas';
 import DetalheReserva from './pages/DetalheReserva/DetalheReserva';
+import AlterarReserva from './pages/AlterarReserva/AlterarReserva';
 
 function PrivateRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -98,6 +99,15 @@ function AppRoutes() {
         element={
           <PrivateRoute>
             <DetalheReserva />
+          </PrivateRoute>
+        }
+      />
+
+      <Route
+        path="/reservas/:idReserva/alterar"
+        element={
+          <PrivateRoute>
+            <AlterarReserva />
           </PrivateRoute>
         }
       />

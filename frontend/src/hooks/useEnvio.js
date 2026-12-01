@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { api } from '../api/client'
 
-export function useEnvio(url, mensagemFalha, statusComMensagem = [409]) {
+export function useEnvio(url, mensagemFalha, statusComMensagem = [409], metodo = 'post') {
     const [resultado, setResultado] = useState(null)
     const [falha, setFalha] = useState(null)
     const [enviando, setEnviando] = useState(false)
@@ -10,7 +10,7 @@ export function useEnvio(url, mensagemFalha, statusComMensagem = [409]) {
         setFalha(null)
         setEnviando(true)
         try {
-            const resposta = await api.post(url, dados)
+            const resposta = await api[metodo](url, dados)
             setResultado(resposta.data)
         } catch (error) {
             const status = error.response?.status
@@ -23,5 +23,12 @@ export function useEnvio(url, mensagemFalha, statusComMensagem = [409]) {
         }
     }
 
-    return { resultado, erro: falha?.mensagem ?? '', statusErro: falha?.status, enviando, enviar }
+    return {
+        resultado,
+        erro: falha?.mensagem ?? '',
+        statusErro: falha?.status,
+        enviando,
+        enviar,
+        limparErro: () => setFalha(null),
+    }
 }

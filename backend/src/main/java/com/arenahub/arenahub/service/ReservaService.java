@@ -23,6 +23,7 @@ import com.arenahub.arenahub.database.repository.IClienteRepository;
 import com.arenahub.arenahub.database.repository.IQuadraRepository;
 import com.arenahub.arenahub.database.repository.IReservaRepository;
 import com.arenahub.arenahub.dto.request.ReservaRequestDto;
+import com.arenahub.arenahub.dto.request.ReservaUpdateRequestDto;
 import com.arenahub.arenahub.dto.response.DisponibilidadeResponseDto;
 import com.arenahub.arenahub.dto.response.HorarioResponseDto;
 import com.arenahub.arenahub.dto.response.QuadraDisponibilidadeResponseDto;
@@ -32,6 +33,7 @@ import com.arenahub.arenahub.exception.HorarioForaDoFuncionamentoException;
 import com.arenahub.arenahub.exception.HorarioOcupadoException;
 import com.arenahub.arenahub.exception.HorarioPassadoException;
 import com.arenahub.arenahub.exception.QuadraNaoEncontradaException;
+import com.arenahub.arenahub.exception.ReservaNaoAlteravelException;
 import com.arenahub.arenahub.exception.ReservaNaoEncontradaException;
 
 import lombok.RequiredArgsConstructor;
@@ -87,7 +89,7 @@ public class ReservaService {
     @Transactional
     public ReservaResponseDto createReserva(ReservaRequestDto requestDto, Gestor gestor) {
         Quadra quadra = buscarQuadraAtivaParaReservar(requestDto.idQuadra());
-        validarHorario(quadra, requestDto.data(), requestDto.horaInicio());
+        validarHorario(quadra, requestDto.data(), requestDto.horaInicio(), null);
 
         Reserva reserva = reservaRepository.save(Reserva.builder()
                 .idQuadra(quadra)
@@ -102,13 +104,44 @@ public class ReservaService {
         return toDto(reserva);
     }
 
+    @Transactional
+    public ReservaResponseDto updateReserva(ReservaUpdateRequestDto requestDto, long idReserva) {
+        Reserva reserva = reservaRepository.findComBloqueioByIdReserva(idReserva)
+                .orElseThrow(() -> new ReservaNaoEncontradaException(idReserva));
+
+        if (etiquetar(reserva) != EtiquetaReserva.ATIVA) {
+            throw new ReservaNaoAlteravelException();
+        }
+
+        if (mantemHorario(reserva, requestDto)) {
+            return toDto(reserva);
+        }
+
+        Quadra quadra = buscarQuadraAtivaParaReservar(requestDto.idQuadra());
+        validarHorario(quadra, requestDto.data(), requestDto.horaInicio(), reserva);
+
+        reserva.setIdQuadra(quadra);
+        reserva.setData(requestDto.data());
+        reserva.setHoraInicio(requestDto.horaInicio());
+        reserva.setHoraFim(requestDto.horaInicio().plusMinutes(DURACAO_EM_MINUTOS));
+        reserva.setAlteradaEm(LocalDateTime.now(clock));
+
+        return toDto(reservaRepository.save(reserva));
+    }
+
+    private boolean mantemHorario(Reserva reserva, ReservaUpdateRequestDto requestDto) {
+        return reserva.getIdQuadra().getIdQuadra() == requestDto.idQuadra()
+                && reserva.getData().equals(requestDto.data())
+                && reserva.getHoraInicio().equals(requestDto.horaInicio());
+    }
+
     private Quadra buscarQuadraAtivaParaReservar(long idQuadra) {
         return quadraRepository.findComBloqueioByIdQuadra(idQuadra)
                 .filter(Quadra::isAtiva)
                 .orElseThrow(() -> new QuadraNaoEncontradaException(idQuadra));
     }
 
-    private void validarHorario(Quadra quadra, LocalDate data, LocalTime inicio) {
+    private void validarHorario(Quadra quadra, LocalDate data, LocalTime inicio, Reserva reservaIgnorada) {
         if (!listarInicios(quadra).contains(inicio)) {
             throw new HorarioForaDoFuncionamentoException();
         }
@@ -117,8 +150,11 @@ public class ReservaService {
             throw new HorarioPassadoException();
         }
 
-        List<Reserva> reservas = reservaRepository.findByIdQuadraAndDataAndSituacao(quadra, data,
-                StatusReserva.ATIVA);
+        List<Reserva> reservas = reservaRepository
+                .findByIdQuadraAndDataAndSituacao(quadra, data, StatusReserva.ATIVA).stream()
+                .filter(reserva -> reservaIgnorada == null
+                        || reserva.getIdReserva() != reservaIgnorada.getIdReserva())
+                .toList();
 
         if (estaOcupado(reservas, inicio)) {
             throw new HorarioOcupadoException();
@@ -139,6 +175,7 @@ public class ReservaService {
     private ReservaResponseDto toDto(Reserva reserva) {
         return new ReservaResponseDto(
                 reserva.getIdReserva(),
+                reserva.getIdQuadra().getIdQuadra(),
                 reserva.getIdQuadra().getNome(),
                 reserva.getData(),
                 reserva.getHoraInicio(),

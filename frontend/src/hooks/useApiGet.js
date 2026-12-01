@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { api } from '../api/client'
 
 
-export function useApiGet(url){
+export function useApiGet(url, versao = 0) {
     const[resposta, setResposta] = useState({url: null, dados: null, erro: false})
 
     useEffect(() => {
@@ -20,7 +20,7 @@ export function useApiGet(url){
         return () => {
             ativo = false
         }
-    }, [url])
+    }, [url, versao])
 
     const atual = resposta.url === url
 

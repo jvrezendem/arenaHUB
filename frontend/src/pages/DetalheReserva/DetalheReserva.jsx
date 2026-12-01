@@ -58,13 +58,12 @@ export default function DetalheReserva() {
 
             {reserva?.etiqueta === 'ATIVA' && (
                 <div className="acao__botoes">
-                    <button
-                        type="button"
+                    <Link
+                        to={`/reservas/${reserva.idReserva}/alterar`}
                         className="acao__botao acao__botao--secundario"
-                        onClick={() => setMostrarIndisponivel(true)}
                     >
                         Alterar reserva
-                    </button>
+                    </Link>
                     <button
                         type="button"
                         className="acao__botao acao__botao--perigo"
