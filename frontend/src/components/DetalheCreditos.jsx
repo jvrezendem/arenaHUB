@@ -1,10 +1,12 @@
-import { SALDO_MAXIMO } from '../utils/creditos'
+import { useNavigate } from 'react-router-dom'
+import { SALDO_MAXIMO, obterPrimeiroNome } from '../utils/creditos'
 import Avatar from './Avatar'
 import HistoricoCreditos from './HistoricoCreditos'
 import SaldoIndicador from './SaldoIndicador'
 
 export default function DetalheCreditos({ aluno }) {
-    const primeiroNome = aluno.nome.trim().split(/\s+/)[0]
+    const navigate = useNavigate()
+    const primeiroNome = obterPrimeiroNome(aluno.nome)
 
     return (
         <div className="detalhe">
@@ -24,9 +26,13 @@ export default function DetalheCreditos({ aluno }) {
                     <SaldoIndicador saldo={aluno.saldoCreditos} />
                 </div>
 
-                {/* As ações destes botões pertencem ao RF-013 e ao RF-014; aqui só o estado deles */}
                 <div className="detalhe__acoes">
-                    <button type="button" className="detalhe__botao detalhe__botao--liberar" disabled={!aluno.podeLiberar}>
+                    <button
+                        type="button"
+                        className="detalhe__botao detalhe__botao--liberar"
+                        disabled={!aluno.podeLiberar}
+                        onClick={() => navigate(`/creditos/${aluno.idCliente}/liberar`)}
+                    >
                         Liberar crédito
                     </button>
                     <button type="button" className="detalhe__botao detalhe__botao--baixa" disabled={!aluno.podeDarBaixa}>

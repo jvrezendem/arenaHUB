@@ -1,18 +1,25 @@
 package com.arenahub.arenahub.service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.arenahub.arenahub.database.models.Cliente;
+import com.arenahub.arenahub.database.models.Gestor;
 import com.arenahub.arenahub.database.models.MovimentacaoCredito;
+import com.arenahub.arenahub.database.models.enums.MotivoLiberacao;
 import com.arenahub.arenahub.database.models.enums.TipoCliente;
+import com.arenahub.arenahub.database.models.enums.TipoMovimentacaoCredito;
 import com.arenahub.arenahub.database.repository.IClienteRepository;
 import com.arenahub.arenahub.database.repository.IMovimentacaoCreditoRepository;
+import com.arenahub.arenahub.dto.request.LiberarCreditoRequestDto;
 import com.arenahub.arenahub.dto.response.AlunoCreditosResponseDto;
 import com.arenahub.arenahub.dto.response.AlunoResumoResponseDto;
 import com.arenahub.arenahub.dto.response.MovimentacaoCreditoResponseDto;
 import com.arenahub.arenahub.exception.AlunoNaoEncontradoException;
+import com.arenahub.arenahub.exception.SaldoMaximoAtingidoException;
 
 import lombok.RequiredArgsConstructor;
 
@@ -45,6 +52,48 @@ public class CreditoService {
                 aluno.getSaldoCreditos() < SALDO_MAXIMO,
                 aluno.getSaldoCreditos() > SALDO_MINIMO,
                 buscarHistorico(aluno));
+    }
+
+    @Transactional
+    public MovimentacaoCreditoResponseDto liberarCredito(long idCliente, LiberarCreditoRequestDto requestDto,
+            Gestor gestor) {
+        Cliente aluno = clienteRepository.findComBloqueioByIdClienteAndTipo(idCliente, TipoCliente.ALUNO)
+                .orElseThrow(() -> new AlunoNaoEncontradoException(idCliente));
+
+        if (aluno.getSaldoCreditos() >= SALDO_MAXIMO) {
+            throw new SaldoMaximoAtingidoException(aluno.getNome(), SALDO_MAXIMO);
+        }
+
+        MovimentacaoCredito liberacao = movimentacaoCreditoRepository.save(
+                criarLiberacao(aluno, requestDto, gestor));
+        aluno.setSaldoCreditos(liberacao.getSaldoDepois());
+
+        return toMovimentacaoDto(liberacao);
+    }
+
+    private MovimentacaoCredito criarLiberacao(Cliente aluno, LiberarCreditoRequestDto requestDto, Gestor gestor) {
+        short saldoAntes = aluno.getSaldoCreditos();
+
+        return MovimentacaoCredito.builder()
+                .idCliente(aluno)
+                .idGestor(gestor)
+                .tipo(TipoMovimentacaoCredito.LIBERACAO)
+                .motivo(requestDto.motivo().getDescricao())
+                .observacao(extrairObservacao(requestDto))
+                .saldoAntes(saldoAntes)
+                .saldoDepois((short) (saldoAntes + 1))
+                .registradaEm(LocalDateTime.now())
+                .build();
+    }
+
+    private String extrairObservacao(LiberarCreditoRequestDto requestDto) {
+        boolean permiteObservacao = requestDto.motivo() == MotivoLiberacao.OUTRO_MOTIVO_COMBINADO;
+
+        if (!permiteObservacao || requestDto.observacao() == null || requestDto.observacao().isBlank()) {
+            return null;
+        }
+
+        return requestDto.observacao().strip();
     }
 
     private List<MovimentacaoCreditoResponseDto> buscarHistorico(Cliente aluno) {

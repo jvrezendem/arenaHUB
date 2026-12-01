@@ -18,6 +18,15 @@ export function InfoIcon() {
     )
 }
 
+export function CheckIcon() {
+    return (
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
+            <path d="m8 12.5 2.8 2.8L16.5 9.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+    )
+}
+
 export function ChevronRightIcon() {
     return (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
