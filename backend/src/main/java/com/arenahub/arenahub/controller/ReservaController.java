@@ -1,12 +1,14 @@
 package com.arenahub.arenahub.controller;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -33,6 +35,17 @@ public class ReservaController {
     public ResponseEntity<DisponibilidadeResponseDto> consultarDisponibilidade(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate data) {
         return new ResponseEntity<>(reservaService.consultarDisponibilidade(data), HttpStatus.OK);
+    }
+
+    @GetMapping("/getAll")
+    public ResponseEntity<List<ReservaResponseDto>> getAll(
+            @RequestParam(defaultValue = "false") boolean historico) {
+        return new ResponseEntity<>(reservaService.getAllReserva(historico), HttpStatus.OK);
+    }
+
+    @GetMapping("/getById/{id}")
+    public ResponseEntity<ReservaResponseDto> getById(@PathVariable long id) {
+        return new ResponseEntity<>(reservaService.getReservaById(id), HttpStatus.OK);
     }
 
     @PostMapping("/create")

@@ -1,14 +1,11 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import DadosHorario from './DadosHorario'
-import DialogoIndisponivel from './DialogoIndisponivel'
+import EtiquetaReserva from './EtiquetaReserva'
 import { CheckIcon } from './icons'
 import '../styles/acaoCredito.css'
 import '../styles/quadras.css'
 
 export default function ReservaConfirmada({ reserva }) {
-    const [mostrarIndisponivel, setMostrarIndisponivel] = useState(false)
-
     return (
         <main className="acao acao--sucesso">
             <span className="sucesso__icone">
@@ -23,7 +20,7 @@ export default function ReservaConfirmada({ reserva }) {
             <section className="escolhido escolhido--resumo">
                 <header className="escolhido__cabecalho">
                     <h2 className="escolhido__cliente">{reserva.nomeCliente}</h2>
-                    <span className="legenda__item">Ativa</span>
+                    <EtiquetaReserva etiqueta={reserva.etiqueta} />
                 </header>
                 <DadosHorario
                     quadra={reserva.nomeQuadra}
@@ -34,19 +31,13 @@ export default function ReservaConfirmada({ reserva }) {
             </section>
 
             <div className="acao__botoes">
-                <button
-                    type="button"
-                    className="acao__botao acao__botao--primario"
-                    onClick={() => setMostrarIndisponivel(true)}
-                >
+                <Link to="/reservas" replace className="acao__botao acao__botao--primario">
                     Ver minhas reservas
-                </button>
+                </Link>
                 <Link to="/" replace className="acao__botao acao__botao--secundario">
                     Voltar ao início
                 </Link>
             </div>
-
-            {mostrarIndisponivel && <DialogoIndisponivel onFechar={() => setMostrarIndisponivel(false)} />}
         </main>
     )
 }
