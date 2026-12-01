@@ -27,6 +27,51 @@ export function CheckIcon() {
     )
 }
 
+export function HomeIcon() {
+    return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m4 11 8-7 8 7v9h-5v-6H9v6H4z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        </svg>
+    )
+}
+
+export function CreditIcon() {
+    return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="6" width="18" height="12" rx="4" stroke="currentColor" strokeWidth="2" />
+            <path d="M12 9v6m-3-3h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+    )
+}
+
+export function LogoutIcon() {
+    return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+                d="M14 4h5v16h-5M4 12h11m-4-4 4 4-4 4"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+        </svg>
+    )
+}
+
+export function SunIcon() {
+    return (
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" />
+            <path
+                d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+            />
+        </svg>
+    )
+}
+
 export function ChevronLeftIcon() {
     return (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">

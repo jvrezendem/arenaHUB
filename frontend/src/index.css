@@ -32,20 +32,3 @@ body {
   background: var(--bg);
   font-family: var(--font);
 }
-
-.inicio {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 20px;
-  color: var(--ink);
-}
-
-.inicio__atalho {
-  padding: 14px 24px;
-  border: 1px solid #dde2e3;
-  border-radius: 16px;
-  background: #fff;
-  font-weight: 600;
-}
