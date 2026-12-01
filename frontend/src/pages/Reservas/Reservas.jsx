@@ -1,7 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { endpoints } from '../../api/client'
 import ItemReserva from '../../components/ItemReserva'
-import { ArrowLeftIcon } from '../../components/icons'
 import { useApiGet } from '../../hooks/useApiGet'
 import '../../styles/creditos.css'
 import '../../styles/reservas.css'
@@ -18,11 +17,6 @@ export default function Reservas() {
 
     return (
         <main className="reservas">
-            <Link to="/" className="reservas__voltar">
-                <ArrowLeftIcon />
-                Início
-            </Link>
-
             <header className="reservas__cabecalho">
                 <div>
                     <h1 className="reservas__titulo">Reservas</h1>

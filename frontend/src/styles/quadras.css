@@ -4,13 +4,6 @@
     padding: 20px;
     color: var(--ink);
 }
-.quadras__voltar {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-    font-weight: 600;
-}
 .quadras__titulo {
     margin-bottom: 16px;
     font-size: 28px;

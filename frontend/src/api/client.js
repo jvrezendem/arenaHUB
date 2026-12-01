@@ -9,6 +9,7 @@ export const endpoints = {
     login: '/auth/loginG',
     register: '/auth/registerG',
     gestorExiste: '/auth/gestorExiste',
+    gestorAtual: '/gestor/me',
     quadras: '/quadra/getAll',
     quadraById: (id) => `/quadra/getById/${id}`,
     quadraByNome: (nome) => `/quadra/getByNome/${nome}`,

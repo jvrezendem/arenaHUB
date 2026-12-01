@@ -14,11 +14,6 @@ export default function Creditos() {
     return (
         <main className={idAluno ? 'creditos creditos--com-aluno' : 'creditos'}>
             <section className="creditos__lista">
-                <Link to="/" className="creditos__voltar">
-                    <ArrowLeftIcon />
-                    Início
-                </Link>
-
                 <h1 className="creditos__titulo">Créditos</h1>
                 <p className="creditos__subtitulo">Créditos de reposição dos alunos</p>
 

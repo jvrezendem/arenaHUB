@@ -1,0 +1,192 @@
+.casca {
+    min-height: 100dvh;
+    color: var(--ink);
+}
+.casca__conteudo {
+    min-width: 0;
+}
+.casca__topo,
+.casca__lateral,
+.casca__marca,
+.casca__gestor {
+    display: none;
+}
+.casca--com-menu .casca__topo,
+.casca:has(.acao--sucesso) .casca__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid #dde2e3;
+}
+.casca--com-menu .casca__lateral {
+    display: block;
+    position: fixed;
+    z-index: 10;
+    inset: auto 0 0 0;
+    background: #fff;
+    border-top: 1px solid #dde2e3;
+}
+.casca--com-menu .casca__conteudo {
+    padding-bottom: 84px;
+}
+.casca:has(.acao--sucesso) .acao {
+    min-height: calc(100dvh - 70px);
+}
+.casca .creditos {
+    min-height: auto;
+}
+.casca .logo {
+    align-items: flex-start;
+}
+.casca .logo__mark {
+    font-size: 28px;
+    color: var(--ink);
+}
+.casca .logo__hub::before {
+    top: -5px;
+    height: 10px;
+    border-top-width: 3px;
+}
+.casca .logo__tag {
+    display: none;
+}
+.casca__usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    font-size: 14px;
+}
+
+.menu__lista {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.menu__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5b6668;
+}
+.menu__item--inicio {
+    --tom-fundo: var(--warm);
+    --tom-cor: var(--brand);
+}
+.menu__item--quadras {
+    --tom-fundo: var(--cool);
+    --tom-cor: var(--ink);
+}
+.menu__item--reservas {
+    --tom-fundo: #fcd9c2;
+    --tom-cor: var(--ink);
+}
+.menu__item--creditos {
+    --tom-fundo: var(--error-bg);
+    --tom-cor: var(--error);
+}
+.menu__icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 30px;
+    border-radius: 999px;
+}
+.menu__item--ativo {
+    color: var(--ink);
+}
+.menu__item--ativo .menu__icone {
+    background: var(--tom-fundo);
+    color: var(--tom-cor);
+}
+
+@media (min-width: 1024px) {
+    .casca {
+        display: grid;
+        grid-template-columns: 255px minmax(0, 1fr);
+    }
+    .casca--com-menu .casca__topo,
+    .casca:has(.acao--sucesso) .casca__topo {
+        display: none;
+    }
+    .casca__lateral,
+    .casca--com-menu .casca__lateral {
+        display: flex;
+        flex-direction: column;
+        position: sticky;
+        inset: 0 auto auto 0;
+        height: 100dvh;
+        padding: 32px 20px 20px;
+        background: #fff;
+        border-top: 0;
+        border-right: 1px solid #dde2e3;
+    }
+    .casca__marca {
+        display: block;
+        margin-bottom: 32px;
+        padding-left: 8px;
+    }
+    .casca--com-menu .casca__conteudo {
+        padding-bottom: 0;
+    }
+    .casca:has(.acao--sucesso) .acao {
+        min-height: auto;
+    }
+    .casca__gestor {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: auto;
+        padding-top: 16px;
+        border-top: 1px solid #dde2e3;
+    }
+    .casca__identificacao {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-width: 0;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+    .casca__identificacao span {
+        color: #5b6668;
+    }
+    .casca__sair {
+        display: flex;
+        padding: 8px;
+        border-radius: 8px;
+        color: #5b6668;
+        cursor: pointer;
+    }
+    .casca__sair:hover {
+        background: #e3e7e8;
+    }
+    .menu__lista {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .menu__item {
+        flex-direction: row;
+        gap: 14px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-size: 15px;
+    }
+    .menu__icone {
+        width: 22px;
+        height: 22px;
+    }
+    .menu__item--ativo {
+        background: var(--tom-fundo);
+    }
+    .menu__item--ativo .menu__icone {
+        background: transparent;
+    }
+}

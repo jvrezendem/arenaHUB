@@ -4,7 +4,6 @@ import { endpoints } from '../../api/client'
 import DialogoHorarioOcupado from '../../components/DialogoHorarioOcupado'
 import GradeDisponibilidade from '../../components/GradeDisponibilidade'
 import NavegadorData from '../../components/NavegadorData'
-import { ArrowLeftIcon } from '../../components/icons'
 import { useApiGet } from '../../hooks/useApiGet'
 import '../../styles/quadras.css'
 
@@ -29,12 +28,7 @@ export default function Quadras() {
     }
 
     return (
-        <main className="quadras">
-            <Link to="/" className="quadras__voltar">
-                <ArrowLeftIcon />
-                Início
-            </Link>
-            <h1 className="quadras__titulo">Quadras</h1>
+        <main className="quadras">            <h1 className="quadras__titulo">Quadras</h1>
 
             <NavegadorData data={dados?.data} hoje={dados?.hoje} onMudar={mudarData} />
 

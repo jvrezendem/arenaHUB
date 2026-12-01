@@ -1,8 +1,10 @@
 
-import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import Login from './pages/Login/Login';
 import CriarContaGestor from './pages/CriarContaGestor/CriarContaGestor';
+import AreaLogada from './pages/AreaLogada/AreaLogada';
+import Inicio from './pages/Inicio/Inicio';
 import Creditos from './pages/Creditos/Creditos';
 import LiberarCredito from './pages/LiberarCredito/LiberarCredito';
 import DarBaixa from './pages/DarBaixa/DarBaixa';
@@ -27,90 +29,22 @@ function AppRoutes() {
       <Route path="/primeiro-acesso" element={<CriarContaGestor />} />
 
       <Route
-        path="/"
         element={
           <PrivateRoute>
-            <main className="inicio">
-              <h1>Bem-vindo ao ArenaHUB!</h1>
-              <Link to="/quadras" className="inicio__atalho">Quadras</Link>
-              <Link to="/reservas" className="inicio__atalho">Reservas</Link>
-              <Link to="/creditos" className="inicio__atalho">Créditos</Link>
-            </main>
+            <AreaLogada />
           </PrivateRoute>
         }
-      />
-
-      <Route
-        path="/creditos/:idAluno?"
-        element={
-          <PrivateRoute>
-            <Creditos />
-          </PrivateRoute>
-        }
-      />
-
-      <Route
-        path="/creditos/:idAluno/liberar"
-        element={
-          <PrivateRoute>
-            <LiberarCredito />
-          </PrivateRoute>
-        }
-      />
-
-      <Route
-        path="/creditos/:idAluno/baixa"
-        element={
-          <PrivateRoute>
-            <DarBaixa />
-          </PrivateRoute>
-        }
-      />
-
-      <Route
-        path="/quadras"
-        element={
-          <PrivateRoute>
-            <Quadras />
-          </PrivateRoute>
-        }
-      />
-
-      <Route
-        path="/reservas/nova"
-        element={
-          <PrivateRoute>
-            <NovaReserva />
-          </PrivateRoute>
-        }
-      />
-
-      <Route
-        path="/reservas"
-        element={
-          <PrivateRoute>
-            <Reservas />
-          </PrivateRoute>
-        }
-      />
-
-      <Route
-        path="/reservas/:idReserva"
-        element={
-          <PrivateRoute>
-            <DetalheReserva />
-          </PrivateRoute>
-        }
-      />
-
-      <Route
-        path="/reservas/:idReserva/alterar"
-        element={
-          <PrivateRoute>
-            <AlterarReserva />
-          </PrivateRoute>
-        }
-      />
+      >
+        <Route path="/" element={<Inicio />} />
+        <Route path="/creditos/:idAluno?" element={<Creditos />} />
+        <Route path="/creditos/:idAluno/liberar" element={<LiberarCredito />} />
+        <Route path="/creditos/:idAluno/baixa" element={<DarBaixa />} />
+        <Route path="/quadras" element={<Quadras />} />
+        <Route path="/reservas/nova" element={<NovaReserva />} />
+        <Route path="/reservas" element={<Reservas />} />
+        <Route path="/reservas/:idReserva" element={<DetalheReserva />} />
+        <Route path="/reservas/:idReserva/alterar" element={<AlterarReserva />} />
+      </Route>
 
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
