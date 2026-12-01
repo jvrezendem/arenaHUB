@@ -34,6 +34,7 @@ import com.arenahub.arenahub.exception.HorarioOcupadoException;
 import com.arenahub.arenahub.exception.HorarioPassadoException;
 import com.arenahub.arenahub.exception.QuadraNaoEncontradaException;
 import com.arenahub.arenahub.exception.ReservaNaoAlteravelException;
+import com.arenahub.arenahub.exception.ReservaNaoCancelavelException;
 import com.arenahub.arenahub.exception.ReservaNaoEncontradaException;
 
 import lombok.RequiredArgsConstructor;
@@ -127,6 +128,20 @@ public class ReservaService {
         reserva.setAlteradaEm(LocalDateTime.now(clock));
 
         return toDto(reservaRepository.save(reserva));
+    }
+
+    @Transactional
+    public void cancelReserva(long idReserva) {
+        Reserva reserva = reservaRepository.findComBloqueioByIdReserva(idReserva)
+                .orElseThrow(() -> new ReservaNaoEncontradaException(idReserva));
+
+        if (etiquetar(reserva) != EtiquetaReserva.ATIVA) {
+            throw new ReservaNaoCancelavelException();
+        }
+
+        reserva.setSituacao(StatusReserva.CANCELADA);
+        reserva.setCanceladaEm(LocalDateTime.now(clock));
+        reservaRepository.save(reserva);
     }
 
     private boolean mantemHorario(Reserva reserva, ReservaUpdateRequestDto requestDto) {

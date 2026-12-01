@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { endpoints } from '../../api/client'
 import DadosHorario from '../../components/DadosHorario'
-import DialogoIndisponivel from '../../components/DialogoIndisponivel'
+import DialogoCancelamento from '../../components/DialogoCancelamento'
 import EtiquetaReserva from '../../components/EtiquetaReserva'
+import ReservaCancelada from '../../components/ReservaCancelada'
 import { ArrowLeftIcon } from '../../components/icons'
 import { useApiGet } from '../../hooks/useApiGet'
+import { useEnvio } from '../../hooks/useEnvio'
 import { descreverMomento } from '../../utils/datas'
 import '../../styles/creditos.css'
 import '../../styles/acaoCredito.css'
@@ -15,10 +17,23 @@ import '../../styles/reservas.css'
 export default function DetalheReserva() {
     const { idReserva } = useParams()
     const { dados: reserva, erro, carregando } = useApiGet(endpoints.reservaById(idReserva))
-    const [mostrarIndisponivel, setMostrarIndisponivel] = useState(false)
+    const cancelamento = useEnvio(
+        endpoints.cancelReserva(idReserva),
+        'Não foi possível cancelar a reserva. Tente novamente.',
+        [400],
+        'put'
+    )
+    const [confirmando, setConfirmando] = useState(false)
 
     const doHistorico = reserva && reserva.etiqueta !== 'ATIVA'
     const telaDeReservas = doHistorico ? '/reservas?aba=historico' : '/reservas'
+
+    function manterReserva() {
+        cancelamento.limparErro()
+        setConfirmando(false)
+    }
+
+    if (cancelamento.resultado) return <ReservaCancelada reserva={reserva} />
 
     return (
         <main className="acao">
@@ -67,14 +82,22 @@ export default function DetalheReserva() {
                     <button
                         type="button"
                         className="acao__botao acao__botao--perigo"
-                        onClick={() => setMostrarIndisponivel(true)}
+                        onClick={() => setConfirmando(true)}
                     >
                         Cancelar reserva
                     </button>
                 </div>
             )}
 
-            {mostrarIndisponivel && <DialogoIndisponivel onFechar={() => setMostrarIndisponivel(false)} />}
+            {confirmando && (
+                <DialogoCancelamento
+                    reserva={reserva}
+                    enviando={cancelamento.enviando}
+                    erro={cancelamento.erro}
+                    onConfirmar={() => cancelamento.enviar()}
+                    onManter={manterReserva}
+                />
+            )}
         </main>
     )
 }

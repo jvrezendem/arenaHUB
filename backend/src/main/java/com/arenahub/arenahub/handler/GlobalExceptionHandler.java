@@ -21,6 +21,7 @@ import com.arenahub.arenahub.exception.HorarioPassadoException;
 import com.arenahub.arenahub.exception.QuadraJaExisteException;
 import com.arenahub.arenahub.exception.QuadraNaoEncontradaException;
 import com.arenahub.arenahub.exception.ReservaNaoAlteravelException;
+import com.arenahub.arenahub.exception.ReservaNaoCancelavelException;
 import com.arenahub.arenahub.exception.ReservaNaoEncontradaException;
 import com.arenahub.arenahub.exception.SaldoMaximoAtingidoException;
 import com.arenahub.arenahub.exception.SemCreditoException;
@@ -93,7 +94,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler({ HorarioPassadoException.class, HorarioForaDoFuncionamentoException.class,
-            ReservaNaoAlteravelException.class })
+            ReservaNaoAlteravelException.class, ReservaNaoCancelavelException.class })
     public ResponseEntity<ErrorResponseDto> handleHorarioInvalido(RuntimeException e) {
         HttpStatus status = HttpStatus.BAD_REQUEST;
 
