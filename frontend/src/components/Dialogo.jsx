@@ -1,7 +1,18 @@
 import { useEffect, useRef } from 'react'
 import '../styles/quadras.css'
 
-export default function Dialogo({ icone, titulo, texto, rotulo, onFechar }) {
+export default function Dialogo({
+    icone,
+    titulo,
+    texto,
+    rotulo,
+    onFechar,
+    onConfirmar = onFechar,
+    rotuloSecundario,
+    perigo = false,
+    enviando = false,
+    erro,
+}) {
     const dialogo = useRef(null)
 
     useEffect(() => {
@@ -16,9 +27,27 @@ export default function Dialogo({ icone, titulo, texto, rotulo, onFechar }) {
                 {titulo}
             </h2>
             <p className="dialogo__texto">{texto}</p>
-            <button type="button" className="dialogo__botao" onClick={onFechar}>
+            {erro && (
+                <p className="dialogo__erro" role="alert">{erro}</p>
+            )}
+            <button
+                type="button"
+                className={perigo ? 'dialogo__botao dialogo__botao--perigo' : 'dialogo__botao'}
+                disabled={enviando}
+                onClick={onConfirmar}
+            >
                 {rotulo}
             </button>
+            {rotuloSecundario && (
+                <button
+                    type="button"
+                    className="dialogo__botao dialogo__botao--secundario"
+                    disabled={enviando}
+                    onClick={onFechar}
+                >
+                    {rotuloSecundario}
+                </button>
+            )}
         </dialog>
     )
 }

@@ -57,6 +57,12 @@ public class ReservaController {
         return new ResponseEntity<>(reservaService.updateReserva(requestDto, id), HttpStatus.OK);
     }
 
+    @PutMapping("/cancel/{id}")
+    public ResponseEntity<String> cancelReserva(@PathVariable long id) {
+        reservaService.cancelReserva(id);
+        return new ResponseEntity<>("Reserva cancelada com sucesso!", HttpStatus.OK);
+    }
+
     @PostMapping("/create")
     public ResponseEntity<ReservaResponseDto> createReserva(
             @RequestBody @Valid ReservaRequestDto requestDto,

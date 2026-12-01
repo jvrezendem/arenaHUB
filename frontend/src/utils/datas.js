@@ -17,6 +17,17 @@ export function somarDias(dataIso, dias) {
     return data.toISOString().slice(0, 10)
 }
 
+export function obterAmanha() {
+    return somarDias(new Date().toLocaleDateString('en-CA'), 1)
+}
+
+export function descreverDataComPreposicao(dataIso) {
+    const data = descreverData(dataIso)
+    const preposicao = data.startsWith('sábado') || data.startsWith('domingo') ? 'no' : 'na'
+
+    return `${preposicao} ${data}`
+}
+
 export function nomearDia(dataIso, hojeIso) {
     if (dataIso === hojeIso) return 'Hoje'
     if (dataIso === somarDias(hojeIso, 1)) return 'Amanhã'

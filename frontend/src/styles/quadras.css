@@ -199,6 +199,25 @@
 .dialogo__botao:hover {
     background: var(--brand-hover);
 }
+.dialogo__botao--perigo,
+.dialogo__botao--perigo:hover {
+    background: var(--error);
+}
+.dialogo__botao--secundario,
+.dialogo__botao--secundario:hover {
+    margin-top: 12px;
+    border: 2px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+}
+.dialogo__botao:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.dialogo__erro {
+    margin-bottom: 12px;
+    color: var(--error);
+}
 
 .escolhido {
     display: flex;
