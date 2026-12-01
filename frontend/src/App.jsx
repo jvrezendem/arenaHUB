@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import Login from './pages/Login/Login';
 import CriarContaGestor from './pages/CriarContaGestor/CriarContaGestor';
 import Creditos from './pages/Creditos/Creditos';
+import LiberarCredito from './pages/LiberarCredito/LiberarCredito';
 
 function PrivateRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -36,6 +37,15 @@ function AppRoutes() {
         element={
           <PrivateRoute>
             <Creditos />
+          </PrivateRoute>
+        }
+      />
+
+      <Route
+        path="/creditos/:idAluno/liberar"
+        element={
+          <PrivateRoute>
+            <LiberarCredito />
           </PrivateRoute>
         }
       />
