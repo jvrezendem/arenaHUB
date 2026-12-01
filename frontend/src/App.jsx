@@ -1,8 +1,9 @@
 
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import Login from './pages/Login/Login';
 import CriarContaGestor from './pages/CriarContaGestor/CriarContaGestor';
+import Creditos from './pages/Creditos/Creditos';
 
 function PrivateRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -22,7 +23,19 @@ function AppRoutes() {
         path="/"
         element={
           <PrivateRoute>
-            <h1>Bem-vindo ao ArenaHUB!</h1>
+            <main className="inicio">
+              <h1>Bem-vindo ao ArenaHUB!</h1>
+              <Link to="/creditos" className="inicio__atalho">Créditos</Link>
+            </main>
+          </PrivateRoute>
+        }
+      />
+
+      <Route
+        path="/creditos/:idAluno?"
+        element={
+          <PrivateRoute>
+            <Creditos />
           </PrivateRoute>
         }
       />
