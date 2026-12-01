@@ -96,7 +96,7 @@
 }
 .acao__botao:disabled {
     opacity: 0.6;
-    cursor: wait;
+    cursor: not-allowed;
 }
 
 .motivos {

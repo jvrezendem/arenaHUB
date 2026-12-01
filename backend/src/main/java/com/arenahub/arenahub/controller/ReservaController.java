@@ -10,6 +10,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.arenahub.arenahub.database.models.Gestor;
 import com.arenahub.arenahub.dto.request.ReservaRequestDto;
+import com.arenahub.arenahub.dto.request.ReservaUpdateRequestDto;
 import com.arenahub.arenahub.dto.response.DisponibilidadeResponseDto;
 import com.arenahub.arenahub.dto.response.ReservaResponseDto;
 import com.arenahub.arenahub.service.ReservaService;
@@ -46,6 +48,13 @@ public class ReservaController {
     @GetMapping("/getById/{id}")
     public ResponseEntity<ReservaResponseDto> getById(@PathVariable long id) {
         return new ResponseEntity<>(reservaService.getReservaById(id), HttpStatus.OK);
+    }
+
+    @PutMapping("/update/{id}")
+    public ResponseEntity<ReservaResponseDto> updateReserva(
+            @PathVariable long id,
+            @RequestBody @Valid ReservaUpdateRequestDto requestDto) {
+        return new ResponseEntity<>(reservaService.updateReserva(requestDto, id), HttpStatus.OK);
     }
 
     @PostMapping("/create")

@@ -10,6 +10,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 
 public record ReservaResponseDto(
         long idReserva,
+        long idQuadra,
         String nomeQuadra,
         LocalDate data,
         @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm") LocalTime horaInicio,

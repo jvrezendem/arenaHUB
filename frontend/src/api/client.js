@@ -20,6 +20,7 @@ export const endpoints = {
     liberarCredito: (id) => `/credito/alunos/${id}/liberacoes`,
     darBaixa: (id) => `/credito/alunos/${id}/baixas`,
     createReserva: '/reserva/create',
+    updateReserva: (id) => `/reserva/update/${id}`,
     reservas: (historico) => `/reserva/getAll?historico=${historico}`,
     reservaById: (id) => `/reserva/getById/${id}`,
     disponibilidade: (data) => (data ? `/reserva/disponibilidade?data=${data}` : '/reserva/disponibilidade'),

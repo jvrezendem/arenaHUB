@@ -167,6 +167,61 @@
     font-size: 14px;
     color: #5b6668;
 }
+.seletor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.seletor__opcao {
+    flex: 1;
+    min-width: 96px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+.seletor__opcao--ativa {
+    border-color: var(--ink);
+    background: var(--cool);
+}
+
+.horarios {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 8px;
+}
+.horarios__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 8px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: var(--cool);
+    font-size: 13px;
+    cursor: pointer;
+}
+.horarios__item--ocupado {
+    background: #e3e7e8;
+    color: #5b6668;
+}
+.horarios__item--atual {
+    border-color: var(--orange-dot);
+    background: var(--notice-bg);
+}
+.horarios__item--escolhido {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #fff;
+}
+.horarios__item:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
 @media (min-width: 1024px) {
     .reservas {
         max-width: 1100px;
