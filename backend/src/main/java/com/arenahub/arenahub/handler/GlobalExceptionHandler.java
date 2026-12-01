@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.arenahub.arenahub.dto.response.ErrorResponseDto;
 import com.arenahub.arenahub.exception.AlunoNaoEncontradoException;
+import com.arenahub.arenahub.exception.DataPassadaException;
 import com.arenahub.arenahub.exception.EmailJaCadastradoException;
 import com.arenahub.arenahub.exception.GestorJaCadastradoException;
 import com.arenahub.arenahub.exception.QuadraJaExisteException;
@@ -50,6 +51,19 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(SemCreditoException.class)
     public ResponseEntity<ErrorResponseDto> handleSemCredito(SemCreditoException e) {
         HttpStatus status = HttpStatus.CONFLICT;
+
+        return new ResponseEntity<>(
+                new ErrorResponseDto(
+                        LocalDateTime.now(),
+                        status.value(),
+                        status.getReasonPhrase(),
+                        e.getMessage()),
+                status);
+    }
+
+    @ExceptionHandler(DataPassadaException.class)
+    public ResponseEntity<ErrorResponseDto> handleDataPassada(DataPassadaException e) {
+        HttpStatus status = HttpStatus.BAD_REQUEST;
 
         return new ResponseEntity<>(
                 new ErrorResponseDto(

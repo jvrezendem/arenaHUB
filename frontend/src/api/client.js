@@ -19,6 +19,7 @@ export const endpoints = {
     creditosAluno: (id) => `/credito/alunos/${id}`,
     liberarCredito: (id) => `/credito/alunos/${id}/liberacoes`,
     darBaixa: (id) => `/credito/alunos/${id}/baixas`,
+    disponibilidade: (data) => (data ? `/reserva/disponibilidade?data=${data}` : '/reserva/disponibilidade'),
 }
 
 // Interceptor: Token JWT
