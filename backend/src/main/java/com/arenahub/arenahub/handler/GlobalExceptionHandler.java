@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.arenahub.arenahub.dto.response.ErrorResponseDto;
+import com.arenahub.arenahub.exception.AlunoNaoEncontradoException;
 import com.arenahub.arenahub.exception.EmailJaCadastradoException;
 import com.arenahub.arenahub.exception.GestorJaCadastradoException;
 import com.arenahub.arenahub.exception.QuadraJaExisteException;
@@ -143,6 +144,19 @@ public class GlobalExceptionHandler {
                         status.value(),
                         status.getReasonPhrase(),
                         "Erro interno do servidor"),
+                status);
+    }
+
+    @ExceptionHandler(AlunoNaoEncontradoException.class)
+    public ResponseEntity<ErrorResponseDto> handleAlunoNaoEncontrado(AlunoNaoEncontradoException e) {
+        HttpStatus status = HttpStatus.NOT_FOUND;
+
+        return new ResponseEntity<>(
+                new ErrorResponseDto(
+                        LocalDateTime.now(),
+                        status.value(),
+                        status.getReasonPhrase(), 
+                        e.getMessage()),
                 status);
     }
 
