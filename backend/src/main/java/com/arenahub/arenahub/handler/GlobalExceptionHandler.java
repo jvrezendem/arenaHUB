@@ -17,6 +17,7 @@ import com.arenahub.arenahub.exception.GestorJaCadastradoException;
 import com.arenahub.arenahub.exception.QuadraJaExisteException;
 import com.arenahub.arenahub.exception.QuadraNaoEncontradaException;
 import com.arenahub.arenahub.exception.SaldoMaximoAtingidoException;
+import com.arenahub.arenahub.exception.SemCreditoException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -35,6 +36,19 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(SaldoMaximoAtingidoException.class)
     public ResponseEntity<ErrorResponseDto> handleSaldoMaximoAtingido(SaldoMaximoAtingidoException e) {
+        HttpStatus status = HttpStatus.CONFLICT;
+
+        return new ResponseEntity<>(
+                new ErrorResponseDto(
+                        LocalDateTime.now(),
+                        status.value(),
+                        status.getReasonPhrase(),
+                        e.getMessage()),
+                status);
+    }
+
+    @ExceptionHandler(SemCreditoException.class)
+    public ResponseEntity<ErrorResponseDto> handleSemCredito(SemCreditoException e) {
         HttpStatus status = HttpStatus.CONFLICT;
 
         return new ResponseEntity<>(

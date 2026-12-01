@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { SALDO_MAXIMO, obterPrimeiroNome } from '../utils/creditos'
 import SaldoIndicador from './SaldoIndicador'
 import { CheckIcon, ChevronRightIcon } from './icons'
+import '../styles/creditos.css'
+import '../styles/acaoCredito.css'
 
 function SaldoComparado({ rotulo, saldo, destaque }) {
     return (
@@ -13,22 +15,19 @@ function SaldoComparado({ rotulo, saldo, destaque }) {
     )
 }
 
-export default function CreditoLiberado({ idAluno, nome, liberacao }) {
+export default function MovimentacaoRegistrada({ titulo, mensagem, idAluno, nome, movimentacao }) {
     return (
         <main className="acao acao--sucesso">
             <span className="sucesso__icone">
                 <CheckIcon />
             </span>
-            <h1 className="sucesso__titulo">Crédito liberado</h1>
-            <p className="sucesso__texto">
-                {nome} agora tem {liberacao.saldoDepois} de {SALDO_MAXIMO} créditos. Combine a reposição pelo
-                WhatsApp.
-            </p>
+            <h1 className="sucesso__titulo">{titulo}</h1>
+            <p className="sucesso__texto">{mensagem}</p>
 
             <div className="sucesso__comparacao">
-                <SaldoComparado rotulo="Antes" saldo={liberacao.saldoAntes} />
+                <SaldoComparado rotulo="Antes" saldo={movimentacao.saldoAntes} />
                 <ChevronRightIcon />
-                <SaldoComparado rotulo="Agora" saldo={liberacao.saldoDepois} destaque />
+                <SaldoComparado rotulo="Agora" saldo={movimentacao.saldoDepois} destaque />
             </div>
 
             <div className="acao__botoes">
