@@ -13,6 +13,7 @@ import com.arenahub.arenahub.database.models.Quadra;
 import com.arenahub.arenahub.database.repository.IQuadraRepository;
 import com.arenahub.arenahub.dto.QuadraDto;
 import com.arenahub.arenahub.dto.QuadraUpdateDto;
+import com.arenahub.arenahub.dto.response.QuadraResponseDto;
 import com.arenahub.arenahub.exception.QuadraJaExisteException;
 import com.arenahub.arenahub.exception.QuadraNaoEncontradaException;
 
@@ -43,12 +44,12 @@ public class QuadraServiceTest {
         Quadra segunda = createQuadra(2L, "Quadra Sul", false);
         when(quadraRepository.findAll()).thenReturn(List.of(primeira, segunda));
 
-        List<QuadraDto> resultado = quadraService.getAllQuadra();
+        List<QuadraResponseDto> resultado = quadraService.getAllQuadra();
 
         assertThat(resultado)
                 .containsExactly(
-                        new QuadraDto("Quadra Norte", LocalTime.of(8, 0), LocalTime.of(22, 0), true),
-                        new QuadraDto("Quadra Sul", LocalTime.of(8, 0), LocalTime.of(22, 0), false));
+                        new QuadraResponseDto(1L, "Quadra Norte", LocalTime.of(8, 0), LocalTime.of(22, 0), true),
+                        new QuadraResponseDto(2L, "Quadra Sul", LocalTime.of(8, 0), LocalTime.of(22, 0), false));
         verify(quadraRepository).findAll();
     }
 

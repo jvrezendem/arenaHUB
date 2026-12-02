@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.arenahub.arenahub.dto.QuadraDto;
 import com.arenahub.arenahub.dto.QuadraUpdateDto;
+import com.arenahub.arenahub.dto.response.QuadraResponseDto;
 import com.arenahub.arenahub.service.QuadraService;
 
 import jakarta.validation.Valid;
@@ -28,7 +29,7 @@ public class QuadraController {
     private final QuadraService quadraService;
 
     @GetMapping("/getAll")
-    public ResponseEntity<List<QuadraDto>> getAll() {
+    public ResponseEntity<List<QuadraResponseDto>> getAll() {
         return new ResponseEntity<>(quadraService.getAllQuadra(), HttpStatus.OK);
     }
 

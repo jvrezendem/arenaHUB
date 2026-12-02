@@ -9,6 +9,7 @@ import com.arenahub.arenahub.database.models.Quadra;
 import com.arenahub.arenahub.database.repository.IQuadraRepository;
 import com.arenahub.arenahub.dto.QuadraDto;
 import com.arenahub.arenahub.dto.QuadraUpdateDto;
+import com.arenahub.arenahub.dto.response.QuadraResponseDto;
 import com.arenahub.arenahub.exception.QuadraJaExisteException;
 import com.arenahub.arenahub.exception.QuadraNaoEncontradaException;
 
@@ -20,9 +21,9 @@ public class QuadraService {
 
     private final IQuadraRepository quadraRepository;
 
-    public List<QuadraDto> getAllQuadra() {
+    public List<QuadraResponseDto> getAllQuadra() {
         return quadraRepository.findAll().stream()
-                .map(this::toDto)
+                .map(this::toResponseDto)
                 .toList();
     }
 
@@ -76,6 +77,15 @@ public class QuadraService {
 
     private QuadraDto toDto(Quadra quadra) {
         return new QuadraDto(
+                quadra.getNome(),
+                quadra.getHoraAbertura(),
+                quadra.getHoraFechamento(),
+                quadra.isAtiva());
+    }
+
+    private QuadraResponseDto toResponseDto(Quadra quadra) {
+        return new QuadraResponseDto(
+                quadra.getIdQuadra(),
                 quadra.getNome(),
                 quadra.getHoraAbertura(),
                 quadra.getHoraFechamento(),
