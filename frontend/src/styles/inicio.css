@@ -13,6 +13,7 @@
     min-height: 140px;
     padding: 20px 22px;
     border-radius: 24px;
+    min-width: 0;
     background: linear-gradient(110deg, var(--brand), var(--error));
     color: #fff;
 }
@@ -58,6 +59,7 @@
     display: flex;
     flex-direction: column;
     padding: 14px 12px;
+    min-width: 0;
     background: #fff;
     border: 1px solid #dde2e3;
     border-radius: 18px;
@@ -85,6 +87,7 @@
 }
 .atalho__titulo {
     font-weight: 600;
+    overflow-wrap: anywhere;
 }
 .atalho__resumo {
     font-size: 14px;
@@ -271,5 +274,24 @@
         font-size: 17px;
         font-weight: 700;
         color: var(--ink);
+    }
+}
+
+@media (max-width: 420px) {
+    .inicio {
+        padding-inline: 16px;
+    }
+
+    .inicio__atalhos {
+        gap: 6px;
+    }
+
+    .atalho {
+        padding: 12px 9px;
+    }
+
+    .inicio__saudacao {
+        font-size: clamp(23px, 7vw, 28px);
+        overflow-wrap: anywhere;
     }
 }
