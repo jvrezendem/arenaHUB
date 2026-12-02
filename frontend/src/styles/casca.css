@@ -29,7 +29,7 @@
     border-top: 1px solid #dde2e3;
 }
 .casca--com-menu .casca__conteudo {
-    padding-bottom: 84px;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
 }
 .casca:has(.acao--sucesso) .acao {
     min-height: calc(100dvh - 70px);
@@ -62,17 +62,19 @@
 
 .menu__lista {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 .menu__item {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
-    padding: 8px 4px;
-    font-size: 12px;
+    gap: 3px;
+    padding: 8px 2px;
+    font-size: 10px;
+    line-height: 1.15;
     font-weight: 600;
     color: #5b6668;
+    text-align: center;
 }
 .menu__item--inicio {
     --tom-fundo: var(--warm);
@@ -90,12 +92,16 @@
     --tom-fundo: var(--error-bg);
     --tom-cor: var(--error);
 }
+.menu__item--gerenciar-quadras {
+    --tom-fundo: var(--warm);
+    --tom-cor: var(--brand);
+}
 .menu__icone {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 56px;
-    height: 30px;
+    width: 44px;
+    height: 28px;
     border-radius: 999px;
 }
 .menu__item--ativo {

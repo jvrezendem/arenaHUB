@@ -9,6 +9,7 @@ import Creditos from './pages/Creditos/Creditos';
 import LiberarCredito from './pages/LiberarCredito/LiberarCredito';
 import DarBaixa from './pages/DarBaixa/DarBaixa';
 import Quadras from './pages/Quadras/Quadras';
+import GerenciarQuadras from './pages/GerenciarQuadras/GerenciarQuadras';
 import NovaReserva from './pages/NovaReserva/NovaReserva';
 import Reservas from './pages/Reservas/Reservas';
 import DetalheReserva from './pages/DetalheReserva/DetalheReserva';
@@ -40,6 +41,7 @@ function AppRoutes() {
         <Route path="/creditos/:idAluno/liberar" element={<LiberarCredito />} />
         <Route path="/creditos/:idAluno/baixa" element={<DarBaixa />} />
         <Route path="/quadras" element={<Quadras />} />
+        <Route path="/quadras/gerenciar" element={<GerenciarQuadras />} />
         <Route path="/reservas/nova" element={<NovaReserva />} />
         <Route path="/reservas" element={<Reservas />} />
         <Route path="/reservas/:idReserva" element={<DetalheReserva />} />

@@ -9,7 +9,7 @@ import '../../styles/auth.css'
 import '../../styles/creditos.css'
 import '../../styles/casca.css'
 
-const TELAS_COM_MENU = ['/', '/quadras', '/reservas', '/creditos']
+const TELAS_COM_MENU = ['/', '/quadras', '/quadras/gerenciar', '/reservas', '/creditos']
 
 export default function AreaLogada() {
     const { pathname } = useLocation()
