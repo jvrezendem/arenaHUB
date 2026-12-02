@@ -26,6 +26,16 @@
     font-weight: 600;
     text-decoration: underline;
 }
+.quadras__link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
 .quadras__carregando {
     display: flex;
     align-items: center;
