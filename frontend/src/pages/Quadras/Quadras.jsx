@@ -11,10 +11,13 @@ export default function Quadras() {
     const navigate = useNavigate()
     const [parametros, setParametros] = useSearchParams()
     const [forcarHoje, setForcarHoje] = useState(false)
+    const [versaoConsulta, setVersaoConsulta] = useState(0)
     const dataDaUrl = parametros.get('data')
     const dataEscolhida = dataDaUrl || (!forcarHoje && obterDataQuadrasSalva()) || undefined
-    const { dados, erro, carregando } = useDisponibilidade(dataEscolhida)
+    const { dados, dadosAnteriores, erro, carregando } = useDisponibilidade(dataEscolhida, versaoConsulta)
     const [mostrarOcupado, setMostrarOcupado] = useState(false)
+    const hojeAtual = dados?.hoje || dadosAnteriores?.hoje
+    const dataExibida = dados?.data || dataEscolhida || dadosAnteriores?.hoje
 
     useEffect(() => {
         if (dataDaUrl && dados?.hoje) salvarDataQuadras(dataDaUrl, dados.hoje)
@@ -22,14 +25,15 @@ export default function Quadras() {
 
     function mudarData(data) {
         setForcarHoje(false)
-        salvarDataQuadras(data, dados?.hoje)
-        setParametros(data === dados.hoje ? {} : { data }, { replace: true })
+        salvarDataQuadras(data, hojeAtual)
+        setParametros(data === hojeAtual ? {} : { data }, { replace: true })
     }
 
     function voltarParaHoje(event) {
         event.preventDefault()
         salvarDataQuadras(null)
         setForcarHoje(true)
+        setVersaoConsulta((atual) => atual + 1)
         setParametros({}, { replace: true })
     }
 
@@ -46,7 +50,7 @@ export default function Quadras() {
         <main className="quadras" aria-busy={carregando}>
             <h1 className="quadras__titulo">Quadras</h1>
 
-            <NavegadorData data={dados?.data} hoje={dados?.hoje} onMudar={mudarData} />
+            <NavegadorData data={dataExibida} hoje={hojeAtual} onMudar={mudarData} />
 
             <div className="legenda">
                 <span className="legenda__item">Livre</span>
@@ -62,7 +66,11 @@ export default function Quadras() {
             )}
             {erro && (
                 <p className="quadras__estado quadras__estado--erro" role="alert">
-                    Não foi possível carregar os horários. <Link to="/quadras" replace onClick={voltarParaHoje}>Ver hoje</Link>
+                    Não foi possível carregar os horários.{' '}
+                    <button type="button" className="quadras__link" onClick={() => setVersaoConsulta((atual) => atual + 1)}>
+                        Tentar novamente
+                    </button>{' '}
+                    <Link to="/quadras" replace onClick={voltarParaHoje}>Ver hoje</Link>
                 </p>
             )}
             {dados && dados.quadras.length === 0 && <p className="quadras__estado">Nenhuma quadra ativa.</p>}
