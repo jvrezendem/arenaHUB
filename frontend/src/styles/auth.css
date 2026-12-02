@@ -21,7 +21,7 @@
     justify-content: center;
     gap: 28px;
     min-height: 100dvh;
-    padding: 24px 20px;
+    padding: 24px clamp(16px, 5vw, 40px);
 }
 
 .auth-blob {
@@ -52,6 +52,7 @@
 
 .auth-card {
     width: 100%;
+    min-width: 0;
     max-width: 440px;
     padding: 24px 20px;
     background: #fff;
@@ -182,6 +183,7 @@
 
 .notice {
     display: flex;
+    min-width: 0;
     gap: 10px;
     margin-bottom: 16px;
     padding: 12px 14px;
@@ -192,6 +194,7 @@
     border-radius: 12px;
 }
 .notice svg {
+    flex-shrink: 0;
     flex: none;
     margin-top: 2px;
 }
@@ -298,6 +301,24 @@
     }
     .auth--form .auth-header {
         margin-bottom: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth--form .auth-card {
+        padding: 18px 16px;
+    }
+
+    .auth--form .auth-header {
+        gap: 8px;
+    }
+
+    .auth--form .auth-title {
+        overflow-wrap: anywhere;
+    }
+
+    .auth--form .field__input {
+        padding-inline: 12px;
     }
 }
 

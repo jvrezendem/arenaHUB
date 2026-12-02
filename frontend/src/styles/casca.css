@@ -4,6 +4,7 @@
 }
 .casca__conteudo {
     min-width: 0;
+    max-width: 100%;
 }
 .casca__topo,
 .casca__lateral,
@@ -27,6 +28,7 @@
     inset: auto 0 0 0;
     background: #fff;
     border-top: 1px solid #dde2e3;
+    padding-bottom: env(safe-area-inset-bottom);
 }
 .casca--com-menu .casca__conteudo {
     padding-bottom: calc(92px + env(safe-area-inset-bottom));
@@ -75,6 +77,8 @@
     font-weight: 600;
     color: #5b6668;
     text-align: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 .menu__item--inicio {
     --tom-fundo: var(--warm);
