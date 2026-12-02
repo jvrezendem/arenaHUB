@@ -1,0 +1,275 @@
+.inicio {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    color: var(--ink);
+}
+.inicio__banner {
+    position: relative;
+    overflow: hidden;
+    min-height: 140px;
+    padding: 20px 22px;
+    border-radius: 24px;
+    background: linear-gradient(110deg, var(--brand), var(--error));
+    color: #fff;
+}
+.inicio__banner::after {
+    content: '';
+    position: absolute;
+    top: -70px;
+    right: -20px;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: var(--orange-dot);
+}
+.inicio__banner > * {
+    position: relative;
+    z-index: 1;
+}
+.inicio__data {
+    min-height: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.inicio__saudacao {
+    font-size: 28px;
+    font-weight: 700;
+}
+.inicio__resumo {
+    margin-top: 4px;
+}
+.inicio__nova {
+    display: none;
+}
+.inicio__erro {
+    color: var(--error);
+}
+.inicio__atalhos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.atalho {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 12px;
+    background: #fff;
+    border: 1px solid #dde2e3;
+    border-radius: 18px;
+}
+.atalho__icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+}
+.atalho--quadras .atalho__icone {
+    background: var(--cool);
+    color: var(--ink);
+}
+.atalho--reservas .atalho__icone {
+    background: #fcd9c2;
+    color: var(--brand);
+}
+.atalho--creditos .atalho__icone {
+    background: var(--error-bg);
+    color: var(--error);
+}
+.atalho__titulo {
+    font-weight: 600;
+}
+.atalho__resumo {
+    font-size: 14px;
+    color: #5b6668;
+}
+.atalho__destaque {
+    display: none;
+}
+
+.hoje {
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #dde2e3;
+    border-radius: 20px;
+}
+.hoje__cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+.hoje__titulo {
+    font-size: 17px;
+    font-weight: 700;
+}
+.hoje__total {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--cool);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.hoje__vazio {
+    padding: 12px 0;
+    color: #5b6668;
+}
+.hoje__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+        'hora cliente'
+        'hora quadra';
+    column-gap: 12px;
+    padding: 12px 0;
+}
+.hoje__item + .hoje__item {
+    border-top: 1px solid #dde2e3;
+}
+.hoje__hora {
+    grid-area: hora;
+    align-self: center;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--notice-bg);
+    font-size: 14px;
+    font-weight: 600;
+}
+.hoje__cliente {
+    grid-area: cliente;
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.hoje__quadra {
+    grid-area: quadra;
+    font-size: 14px;
+    color: #5b6668;
+}
+.hoje__situacao {
+    display: none;
+}
+
+.inicio__aviso {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px dashed var(--line);
+    border-radius: 20px;
+    font-size: 14px;
+    color: #5b6668;
+}
+.inicio__aviso svg {
+    flex-shrink: 0;
+    color: var(--brand);
+}
+.inicio__aviso-longo {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .inicio {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+        gap: 24px;
+        max-width: 1160px;
+        padding: 40px;
+    }
+    .inicio__banner {
+        grid-column: 1 / 3;
+    }
+    .inicio__nova {
+        display: flex;
+        grid-column: 3;
+        align-self: end;
+        justify-content: center;
+        padding: 14px;
+        border-radius: 14px;
+        background: var(--brand);
+        color: #fff;
+        font-weight: 600;
+    }
+    .inicio__erro,
+    .inicio__atalhos {
+        grid-column: 1 / -1;
+    }
+    .inicio__atalhos {
+        gap: 24px;
+    }
+    .atalho {
+        padding: 24px;
+    }
+    .atalho__titulo,
+    .atalho__resumo {
+        display: none;
+    }
+    .atalho__destaque {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 8px;
+        color: #5b6668;
+    }
+    .atalho__valor {
+        font-size: 40px;
+        line-height: 1.1;
+        color: var(--ink);
+    }
+    .atalho--reservas .atalho__valor {
+        color: var(--brand);
+    }
+    .atalho--creditos .atalho__valor {
+        color: var(--error);
+    }
+    .inicio__hoje {
+        grid-column: 1 / 3;
+    }
+    .hoje {
+        padding: 24px;
+    }
+    .hoje__total {
+        display: none;
+    }
+    .hoje__item {
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
+        grid-template-areas: 'hora cliente quadra situacao';
+        align-items: center;
+        column-gap: 16px;
+    }
+    .hoje__quadra,
+    .hoje__cliente {
+        font-size: 16px;
+    }
+    .hoje__situacao {
+        display: block;
+        grid-area: situacao;
+    }
+    .inicio__aviso {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+    }
+    .inicio__aviso-curto {
+        display: none;
+    }
+    .inicio__aviso-longo {
+        display: block;
+    }
+    .inicio__aviso-longo h2 {
+        margin-bottom: 8px;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--ink);
+    }
+}

@@ -1,0 +1,296 @@
+.reservas {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px;
+    color: var(--ink);
+}
+.reservas__cabecalho {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.reservas__titulo {
+    font-size: 28px;
+    font-weight: 700;
+}
+.reservas__total {
+    font-size: 14px;
+    color: #5b6668;
+}
+.reservas__nova {
+    display: none;
+}
+.reservas__estado {
+    padding: 20px 0;
+}
+.reservas__estado--erro {
+    color: var(--error);
+}
+.reservas__link {
+    font-weight: 600;
+    text-decoration: underline;
+}
+.reservas__colunas {
+    display: none;
+}
+.reservas__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.abas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 16px;
+    padding: 4px;
+    border-radius: 16px;
+    background: #e8ebec;
+}
+.abas__aba {
+    padding: 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: center;
+    color: #5b6668;
+}
+.abas__aba--ativa {
+    background: #fff;
+    color: var(--brand);
+    box-shadow: 0 2px 6px rgba(0, 47, 54, 0.1);
+}
+
+.reserva {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+        'dia cliente situacao seta'
+        'dia resumo situacao seta';
+    align-items: center;
+    column-gap: 12px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #dde2e3;
+    border-radius: 16px;
+}
+.reserva__dia {
+    grid-area: dia;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--notice-bg);
+    line-height: 1.1;
+}
+.reserva__dia--historico {
+    background: #e3e7e8;
+    color: #5b6668;
+}
+.reserva__semana {
+    font-size: 12px;
+    font-weight: 600;
+}
+.reserva__numero {
+    font-size: 20px;
+}
+.reserva__cliente {
+    grid-area: cliente;
+    align-self: end;
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.reserva__resumo {
+    grid-area: resumo;
+    align-self: start;
+    font-size: 14px;
+    color: #5b6668;
+}
+.reserva__situacao {
+    grid-area: situacao;
+}
+.reserva__seta {
+    grid-area: seta;
+    display: flex;
+}
+.reserva__avatar,
+.reserva__coluna {
+    display: none;
+}
+
+.etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.etiqueta::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+.etiqueta--ativa {
+    background: var(--cool);
+    color: var(--teal-700);
+}
+.etiqueta--concluida {
+    background: #e3e7e8;
+    color: #5b6668;
+}
+.etiqueta--cancelada {
+    background: var(--error-bg);
+    color: var(--error);
+}
+
+.escolhido__registro {
+    padding-top: 12px;
+    border-top: 1px solid #dde2e3;
+    font-size: 14px;
+    color: #5b6668;
+}
+.seletor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.seletor__opcao {
+    flex: 1;
+    min-width: 96px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+.seletor__opcao--ativa {
+    border-color: var(--ink);
+    background: var(--cool);
+}
+
+.horarios {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 8px;
+}
+.horarios__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 8px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: var(--cool);
+    font-size: 13px;
+    cursor: pointer;
+}
+.horarios__item--ocupado {
+    background: #e3e7e8;
+    color: #5b6668;
+}
+.horarios__item--atual {
+    border-color: var(--orange-dot);
+    background: var(--notice-bg);
+}
+.horarios__item--escolhido {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #fff;
+}
+.horarios__item:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (min-width: 1024px) {
+    .reservas {
+        max-width: 1100px;
+        padding: 40px;
+    }
+    .reservas__nova {
+        display: inline-flex;
+        padding: 14px 40px;
+        border-radius: 14px;
+        background: var(--brand);
+        color: #fff;
+        font-weight: 600;
+    }
+    .abas {
+        width: 290px;
+    }
+    .reservas__quadro {
+        padding: 12px 24px;
+        background: #fff;
+        border: 1px solid #dde2e3;
+        border-radius: 24px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .reservas__colunas,
+    .reserva {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.4fr) 130px 120px 24px;
+        column-gap: 12px;
+        align-items: center;
+    }
+    .reservas__colunas {
+        padding-block: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: #5b6668;
+    }
+    .reservas__lista {
+        gap: 0;
+    }
+    .reserva {
+        grid-template-areas: 'avatar cliente quadra data horario situacao seta';
+        padding: 14px 0;
+        border-width: 1px 0 0;
+        border-radius: 0;
+    }
+    .reserva__dia,
+    .reserva__resumo {
+        display: none;
+    }
+    .reserva__avatar {
+        grid-area: avatar;
+        display: flex;
+    }
+    .reserva__avatar .avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+    .reserva__cliente {
+        align-self: center;
+    }
+    .reserva__coluna {
+        display: block;
+        min-width: 0;
+        color: #5b6668;
+    }
+    .reserva__coluna--quadra {
+        grid-area: quadra;
+    }
+    .reserva__coluna--data {
+        grid-area: data;
+    }
+    .reserva__coluna--horario {
+        grid-area: horario;
+    }
+}
