@@ -1,21 +1,36 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { endpoints } from '../../api/client'
 import DialogoHorarioOcupado from '../../components/DialogoHorarioOcupado'
 import GradeDisponibilidade from '../../components/GradeDisponibilidade'
 import NavegadorData from '../../components/NavegadorData'
-import { useApiGet } from '../../hooks/useApiGet'
+import { useDisponibilidade } from '../../hooks/useDisponibilidade'
+import { obterDataQuadrasSalva, salvarDataQuadras } from '../../utils/estadoQuadras'
 import '../../styles/quadras.css'
 
 export default function Quadras() {
     const navigate = useNavigate()
     const [parametros, setParametros] = useSearchParams()
-    const dataEscolhida = parametros.get('data')
-    const { dados, erro, carregando } = useApiGet(endpoints.disponibilidade(dataEscolhida))
+    const [forcarHoje, setForcarHoje] = useState(false)
+    const dataDaUrl = parametros.get('data')
+    const dataEscolhida = dataDaUrl || (!forcarHoje && obterDataQuadrasSalva()) || undefined
+    const { dados, erro, carregando } = useDisponibilidade(dataEscolhida)
     const [mostrarOcupado, setMostrarOcupado] = useState(false)
 
+    useEffect(() => {
+        if (dataDaUrl && dados?.hoje) salvarDataQuadras(dataDaUrl, dados.hoje)
+    }, [dataDaUrl, dados?.hoje])
+
     function mudarData(data) {
+        setForcarHoje(false)
+        salvarDataQuadras(data, dados?.hoje)
         setParametros(data === dados.hoje ? {} : { data }, { replace: true })
+    }
+
+    function voltarParaHoje(event) {
+        event.preventDefault()
+        salvarDataQuadras(null)
+        setForcarHoje(true)
+        setParametros({}, { replace: true })
     }
 
     function abrirNovaReserva(quadra, horario) {
@@ -28,7 +43,8 @@ export default function Quadras() {
     }
 
     return (
-        <main className="quadras">            <h1 className="quadras__titulo">Quadras</h1>
+        <main className="quadras" aria-busy={carregando}>
+            <h1 className="quadras__titulo">Quadras</h1>
 
             <NavegadorData data={dados?.data} hoje={dados?.hoje} onMudar={mudarData} />
 
@@ -38,10 +54,15 @@ export default function Quadras() {
             </div>
             <p className="quadras__dica">Clique em um horário livre para reservar.</p>
 
-            {carregando && <p className="quadras__estado">Carregando...</p>}
+            {carregando && (
+                <div className="quadras__carregando" role="status" aria-live="polite">
+                    <span className="quadras__indicador" aria-hidden="true" />
+                    <span>Carregando disponibilidade...</span>
+                </div>
+            )}
             {erro && (
                 <p className="quadras__estado quadras__estado--erro" role="alert">
-                    Não foi possível carregar os horários. <Link to="/quadras" replace>Ver hoje</Link>
+                    Não foi possível carregar os horários. <Link to="/quadras" replace onClick={voltarParaHoje}>Ver hoje</Link>
                 </p>
             )}
             {dados && dados.quadras.length === 0 && <p className="quadras__estado">Nenhuma quadra ativa.</p>}
