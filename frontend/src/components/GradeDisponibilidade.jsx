@@ -18,6 +18,10 @@ function CelulaHorario({ quadra, horario, onEscolherLivre, onEscolherOcupado }) 
 
 export default function GradeDisponibilidade({ quadras, onEscolherLivre, onEscolherOcupado }) {
     const inicios = [...new Set(quadras.flatMap((quadra) => quadra.horarios.map((h) => h.horaInicio)))].sort()
+    const horariosPorQuadra = new Map(quadras.map((quadra) => [
+        quadra.idQuadra,
+        new Map(quadra.horarios.map((horario) => [horario.horaInicio, horario])),
+    ]))
 
     return (
         <table className="grade">
@@ -37,7 +41,7 @@ export default function GradeDisponibilidade({ quadras, onEscolherLivre, onEscol
                             <td key={quadra.idQuadra} className="grade__celula">
                                 <CelulaHorario
                                     quadra={quadra}
-                                    horario={quadra.horarios.find((h) => h.horaInicio === inicio)}
+                                    horario={horariosPorQuadra.get(quadra.idQuadra).get(inicio)}
                                     onEscolherLivre={onEscolherLivre}
                                     onEscolherOcupado={onEscolherOcupado}
                                 />

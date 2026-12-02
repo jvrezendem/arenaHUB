@@ -1,4 +1,7 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
+import { precargarDisponibilidade } from '../api/client'
+import { carregarQuadras } from '../pages/Quadras/carregarQuadras'
+import { obterDataQuadrasSalva } from '../utils/estadoQuadras'
 import { CalendarIcon, CourtIcon, CreditIcon, HomeIcon, ManageCourtIcon } from './icons'
 
 const ITENS = [
@@ -10,6 +13,14 @@ const ITENS = [
 ]
 
 export default function MenuPrincipal() {
+    const { search } = useLocation()
+
+    function anteciparAberturaQuadras() {
+        carregarQuadras().catch(() => undefined)
+        const data = new URLSearchParams(search).get('data') || obterDataQuadrasSalva() || undefined
+        precargarDisponibilidade(data)
+    }
+
     return (
         <nav className="menu" aria-label="Menu principal">
             <ul className="menu__lista">
@@ -18,6 +29,8 @@ export default function MenuPrincipal() {
                         <NavLink
                             to={destino}
                             end={end || destino === '/'}
+                            onPointerEnter={destino === '/quadras' ? anteciparAberturaQuadras : undefined}
+                            onFocus={destino === '/quadras' ? anteciparAberturaQuadras : undefined}
                             className={({ isActive }) =>
                                 `menu__item menu__item--${tom}${isActive ? ' menu__item--ativo' : ''}`
                             }

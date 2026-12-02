@@ -26,6 +26,25 @@
     font-weight: 600;
     text-decoration: underline;
 }
+.quadras__carregando {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 72px;
+    color: #5b6668;
+    font-size: 14px;
+}
+.quadras__indicador {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #c2cdce;
+    border-top-color: var(--brand);
+    border-radius: 50%;
+    animation: quadras-girar 0.8s linear infinite;
+}
+@keyframes quadras-girar {
+    to { transform: rotate(360deg); }
+}
 .quadras__grade {
     min-width: 0;
     padding: 10px;
@@ -306,5 +325,11 @@
     .dialogo {
         padding: 24px 18px calc(20px + env(safe-area-inset-bottom));
         border-radius: 24px 24px 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quadras__indicador {
+        animation-duration: 1.8s;
     }
 }
