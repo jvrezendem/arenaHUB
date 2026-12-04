@@ -6,6 +6,7 @@ import java.util.Set;
 
 import org.hibernate.annotations.CreationTimestamp;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -48,6 +49,6 @@ public class Quadra {
     @CreationTimestamp
     private LocalDateTime criadaEm;
 
-    @OneToMany(mappedBy = "idQuadra")
+    @OneToMany(mappedBy = "idQuadra", cascade = CascadeType.REMOVE)
     private Set<Reserva> reservas;
 }
