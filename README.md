@@ -7,6 +7,8 @@
 **Semestre:** 2026-2
 **Status:** Sprint 3 — Implementação e testes (em andamento)
 
+**Acesse o sistema:** https://arena-pyk0z5grw-jvrezendem.vercel.app
+
 **Equipe:**
 * Felipe Colaço Emmendoerfer — Product Owner (PO)
 * João Vitor Rezende Marciano — Desenvolvedor Full-Stack
@@ -32,7 +34,7 @@ O Arena Hub é um sistema web usado pelo gestor da arena, pelo celular ou pelo c
 * Consulta do saldo de créditos dos alunos, liberação de crédito e baixa de crédito
 
 > A lista completa dos requisitos funcionais (RF-001 a RF-014) está no [Documento de Requisitos](Requisitos/Documento%20de%20Requisitos%20-%20ArenaHub.docx).
-
+   
 ---
 
 ## 2. Instruções para Uso
