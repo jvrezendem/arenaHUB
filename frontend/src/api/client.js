@@ -36,16 +36,21 @@ export function consultarDisponibilidade(data) {
     const chave = data || ''
     const atual = disponibilidadeCache.get(chave)
 
-    if (atual?.dados && Date.now() - atual.carregadaEm < DISPONIBILIDADE_TTL_MS) {
+    if (atual?.versao === versaoDisponibilidade
+        && atual.dados
+        && Date.now() - atual.carregadaEm < DISPONIBILIDADE_TTL_MS) {
         return Promise.resolve(atual.dados)
     }
-    if (atual?.promessa) return atual.promessa
+    if (atual?.versao === versaoDisponibilidade && atual.promessa) return atual.promessa
 
     const versaoDaConsulta = versaoDisponibilidade
-    const entrada = { dados: null, carregadaEm: 0, promessa: null }
+    const entrada = { dados: null, carregadaEm: 0, promessa: null, versao: versaoDaConsulta }
     entrada.promessa = api.get(endpoints.disponibilidade(data))
         .then(({ data: resposta }) => {
-            if (versaoDaConsulta !== versaoDisponibilidade) return consultarDisponibilidade(data)
+            if (versaoDaConsulta !== versaoDisponibilidade) {
+                if (disponibilidadeCache.get(chave) === entrada) disponibilidadeCache.delete(chave)
+                return consultarDisponibilidade(data)
+            }
             entrada.dados = resposta
             entrada.carregadaEm = Date.now()
             entrada.promessa = null
