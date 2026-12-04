@@ -5,7 +5,9 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.IntStream;
+import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -62,9 +64,15 @@ public class ReservaService {
         }
 
         List<Reserva> reservas = reservaRepository.findByDataAndSituacao(data, StatusReserva.ATIVA);
+        Map<Long, List<Reserva>> reservasPorQuadra = reservas.stream()
+                .collect(Collectors.groupingBy(reserva -> reserva.getIdQuadra().getIdQuadra()));
         List<QuadraDisponibilidadeResponseDto> quadras = quadraRepository.findByAtivaTrueOrderByIdQuadraAsc()
                 .stream()
-                .map(quadra -> montarQuadra(quadra, data, reservas, agora))
+                .map(quadra -> montarQuadra(
+                        quadra,
+                        data,
+                        reservasPorQuadra.getOrDefault(quadra.getIdQuadra(), List.of()),
+                        agora))
                 .toList();
 
         return new DisponibilidadeResponseDto(data, hoje, quadras);
@@ -214,12 +222,9 @@ public class ReservaService {
         return terminou ? EtiquetaReserva.CONCLUIDA : EtiquetaReserva.ATIVA;
     }
 
-    private QuadraDisponibilidadeResponseDto montarQuadra(Quadra quadra, LocalDate data, List<Reserva> reservas,
+    private QuadraDisponibilidadeResponseDto montarQuadra(Quadra quadra, LocalDate data,
+            List<Reserva> reservasDaQuadra,
             LocalDateTime agora) {
-        List<Reserva> reservasDaQuadra = reservas.stream()
-                .filter(reserva -> reserva.getIdQuadra().getIdQuadra() == quadra.getIdQuadra())
-                .toList();
-
         List<HorarioResponseDto> horarios = listarInicios(quadra).stream()
                 .map(inicio -> montarHorario(data, inicio, reservasDaQuadra, agora))
                 .toList();

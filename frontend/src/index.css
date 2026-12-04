@@ -32,3 +32,15 @@ body {
   background: var(--bg);
   font-family: var(--font);
 }
+
+#root {
+  min-height: 100dvh;
+  min-width: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}

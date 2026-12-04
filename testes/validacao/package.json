@@ -1,0 +1,15 @@
+{
+  "name": "arenahub-testes-validacao",
+  "private": true,
+  "type": "module",
+  "description": "Casos de teste de validação do ArenaHub (CT-01 a CT-04) automatizados com Playwright",
+  "scripts": {
+    "test": "playwright test",
+    "test:visivel": "playwright test --headed",
+    "relatorio": "playwright show-report resultados/relatorio",
+    "gravar": "node ambiente/gravar.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}
