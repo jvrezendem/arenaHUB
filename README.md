@@ -5,7 +5,7 @@
 **Disciplina:** Engenharia de Software
 **Instituição:** Universidade Federal de Lavras - UFLA
 **Semestre:** 2026-2
-**Status:** Sprint 3 — Implementação e testes (em andamento)
+**Status:** Sprint 3 — Implementação e testes (Finalizada)
 
 **Acesse o sistema:** https://arena-pyk0z5grw-jvrezendem.vercel.app
 
@@ -221,4 +221,4 @@ arenahub/
 | 0 | Preparação do ambiente | Finalizada |
 | 1 | Especificação do produto (requisitos, casos de uso, protótipo) | Finalizada |
 | 2 | Projeto e implementação | Finalizada |
-| 3 | Implementação e testes (CRUD de quadra e de reserva, testes de unidade e de sistema) | Em andamento |
+| 3 | Implementação e testes (CRUD de quadra e de reserva, testes de unidade e de sistema) | Finalizada |
